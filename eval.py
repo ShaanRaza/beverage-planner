@@ -76,7 +76,7 @@ def judge_output(
 def pick_cases(cases: list[dict[str, Any]], limit: int, sample: int, ids: str) -> list[dict[str, Any]]:
     if ids:
         wanted = {f"case_{int(i):03d}" for i in ids.split(",")}
-        return [c for c in cases if c["case_id"] in wanted]
+        return [c for c in cases if isinstance(case_id := c.get("case_id"), str) and case_id in wanted]
     if sample:
         failing = [c for c in cases if c["split"] == "failing_in_prod"]
         regression = [c for c in cases if c["split"] != "failing_in_prod"]
@@ -106,7 +106,10 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "contract_pass_attempt_1": sum(
             r["status"] == "done" and not r.get("fallback") and r["attempts"] == 1 for r in rows
         ),
-        "exhausted": sum(r["status"] == "failed" or bool(r.get("fallback")) for r in rows),
+        "exhausted": sum(
+            (r["status"] == "failed" and r["attempts"] > 0) or bool(r.get("fallback")) for r in rows
+        ),
+        "invalid_inputs": sum(r["status"] == "failed" and r["attempts"] == 0 for r in rows),
         "fallback_used": sum(bool(r.get("fallback")) for r in rows),
         "retries": sum(max(0, r["attempts"] - 1) for r in rows),
         "p50_ms": lats[n // 2],
@@ -137,7 +140,11 @@ def main() -> None:
     args = parser.parse_args()
 
     all_cases: list[dict[str, Any]] = json.loads(CASES_PATH.read_text(encoding="utf-8"))
-    by_id = {c["case_id"]: c for c in all_cases}
+    by_id = {
+        case_id: case
+        for case in all_cases
+        if isinstance(case_id := case.get("case_id"), str) and case_id.strip()
+    }
     client = runner.make_client()
     spent = 0.0
     lock = threading.Lock()
@@ -146,13 +153,24 @@ def main() -> None:
         nonlocal spent
         if spent >= args.max_cost:
             return None
-        res = runner.run_case(client, case, model=args.model)
+        case_id = case.get("case_id")
+        if args.v0 and (not isinstance(case_id, str) or case_id not in by_id):
+            # Keep the historical runner unchanged.
+            res = runner.RunResult(
+                case_id="<missing>", status="failed", attempts=0,
+                error="Invalid case: case_id must be a non-empty string.",
+            )
+        else:
+            res = runner.run_case(client, case, model=args.model)
         with lock:
             spent += res.cost_usd
-        return {"case_id": case["case_id"], "split": case["split"], **res.__dict__}
+        return {"split": case["split"], **res.__dict__}
 
     def _grade(row: dict[str, Any]) -> dict[str, Any]:
         nonlocal spent
+        if row["status"] == "failed" and row["attempts"] == 0:
+            row.update(golden=None, exact=False, same_meals=False, verdict="fail", reason=row["error"])
+            return row
         case = by_id[row["case_id"]]
         golden = pairs(case["golden_output"]["beverages"])
         got = pairs(row["placed_beverages"])

@@ -71,6 +71,15 @@ def run_case(
     model: str | None = None,
 ) -> RunResult:
     """Run beverage_planner on a single case: up to 3 attempts inside one 8-second budget."""
+    case_id = case.get("case_id")
+    if not isinstance(case_id, str) or not case_id.strip():
+        return RunResult(
+            case_id="<missing>",
+            status="failed",
+            attempts=0,
+            error="Invalid case: case_id must be a non-empty string.",
+        )
+
     t0 = time.perf_counter()
     sys_prompt = system_prompt if system_prompt is not None else PROMPT_PATH.read_text(encoding="utf-8")
     rules = bv.Rules.from_case(case)
@@ -88,7 +97,7 @@ def run_case(
             {"role": "user", "content": bv.build_prompt(case, cups)},
         ],
     }
-    result = RunResult(case_id=case["case_id"], status="done", attempts=0)
+    result = RunResult(case_id=case_id, status="done", attempts=0)
     payload: dict[str, Any] | None = None
 
     while payload is None and result.attempts < MAX_ATTEMPTS:

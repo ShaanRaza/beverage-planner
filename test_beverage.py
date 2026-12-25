@@ -2,10 +2,15 @@
 
 import json
 import time
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 import beverage_validator as bv
+import eval as benchmark
 import runner
 
 CASES = json.loads((Path(__file__).parent / "data" / "cases.json").read_text(encoding="utf-8"))
@@ -90,6 +95,56 @@ def test_no_sugar_offered_to_a_diabetic():
 def test_missing_table_is_rebuilt_only_when_the_habit_describes_cups():
     rebuilt = [c["case_id"] for c in CASES if not c["patient_cups"] and bv.cup_table(c, bv.Rules.from_case(c))]
     assert rebuilt == ["case_001", "case_031"]
+
+
+def test_missing_case_id_returns_error_without_calling_the_llm():
+    case = BY_ID["case_028"].copy()
+    del case["case_id"]
+    client = Mock()
+
+    result = runner.run_case(client, case)
+
+    assert result.case_id == "<missing>"
+    assert result.status == "failed"
+    assert result.attempts == 0
+    assert result.error == "Invalid case: case_id must be a non-empty string."
+    client.chat.completions.create.assert_not_called()
+
+
+def test_eval_records_missing_case_id_and_continues():
+    valid = BY_ID["case_028"]
+    missing_id = valid.copy()
+    del missing_id["case_id"]
+    client = Mock()
+    good = json.dumps({
+        "changes": "", "milk": "", "08:00 tea": "TEA_MILK_SUGAR",
+        "milk_meal": "none", "milk_code": "TONED_MILK",
+    })
+    client.chat.completions.create.side_effect = fake_client(good).chat.completions.create
+
+    with TemporaryDirectory() as directory:
+        data = Path(directory) / "cases.json"
+        data.write_text(json.dumps([missing_id, valid]))
+        output = Path(directory) / "results.json"
+        with (
+            patch.object(benchmark, "CASES_PATH", data),
+            patch.object(benchmark.runner, "make_client", return_value=client),
+            patch("sys.argv", ["eval.py", "--out", str(output)]),
+            redirect_stdout(StringIO()),
+        ):
+            benchmark.main()
+        report = json.loads(output.read_text())
+
+    invalid_row, valid_row = report["rows"]
+    assert invalid_row["case_id"] == "<missing>"
+    assert (invalid_row["status"], invalid_row["attempts"], invalid_row["verdict"]) == ("failed", 0, "fail")
+    assert invalid_row["reason"] == "Invalid case: case_id must be a non-empty string."
+    assert valid_row["exact"] and valid_row["verdict"] == "pass"
+    assert report["summary"]["invalid_inputs"] == 1
+    assert report["summary"]["exhausted"] == 0
+    assert benchmark.pick_cases([missing_id, valid], 0, 0, "28") == [valid]
+    client.chat.completions.create.assert_called_once()
+    client.with_options.assert_not_called()
 
 
 def test_retry_then_success():
