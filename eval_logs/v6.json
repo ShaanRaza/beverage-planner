@@ -1,0 +1,4094 @@
+{
+ "summary": {
+  "cases": 100,
+  "contract_pass_final": 100,
+  "contract_pass_attempt_1": 100,
+  "exhausted": 0,
+  "fallback_used": 0,
+  "retries": 0,
+  "p50_ms": 896,
+  "p95_ms": 1409,
+  "max_ms": 1556,
+  "avg_completion_tokens": 83.5,
+  "planner_cost_usd": 0.01211,
+  "judge_cost_usd": 0.00682,
+  "quality_all": {
+   "n": 100,
+   "exact_golden_match": 83,
+   "same_meals_as_golden": 90,
+   "exact_or_judge_pass": 91,
+   "judged": 100
+  },
+  "quality_failing_in_prod": {
+   "n": 21,
+   "exact_golden_match": 16,
+   "same_meals_as_golden": 18,
+   "exact_or_judge_pass": 17,
+   "judged": 21
+  },
+  "quality_regression": {
+   "n": 79,
+   "exact_golden_match": 67,
+   "same_meals_as_golden": 72,
+   "exact_or_judge_pass": 74,
+   "judged": 79
+  }
+ },
+ "rows": [
+  {
+   "case_id": "case_001",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1194,
+   "completion_tokens": 89,
+   "cost_usd": 9.9832e-05,
+   "parsed": {
+    "changes": "none agreed; left: milk chai with sugar, milk chai with sugar, milk chai with sugar",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea with sugar, meal_4 milk tea with sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_002",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1348,
+   "completion_tokens": 112,
+   "cost_usd": 0.00022484,
+   "parsed": {
+    "changes": "one of four cups to plain milk chai without sugar agreed; sugar stays on the other cups; left: 06:00 tea, 06:00 tea 2, tea, tea 2 (no sugar)",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea with sugar, meal_4 milk tea without sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_003",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1299,
+   "completion_tokens": 92,
+   "cost_usd": 0.00020487,
+   "parsed": {
+    "changes": "one cup replaced with plain warm tea without sugar; sugar stays in the other cups; left: tea, tea 2",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea with sugar, meal_4 plain tea without sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "TEA_PLAIN_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_PLAIN_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_004",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1172,
+   "completion_tokens": 75,
+   "cost_usd": 9.4582e-05,
+   "parsed": {
+    "changes": "after-dinner sugar tea replaced with warm ginger water; no cups left from the table",
+    "milk": "no milk in routine; weight_gain mode but no bedtime or late_night_snack meal, so none",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate removes the agreed replacement of after-dinner sugary tea with warm ginger water and does not include any beverage, missing the agreed change.",
+   "judge_cost_usd": 0.0003448
+  },
+  {
+   "case_id": "case_005",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1337,
+   "completion_tokens": 112,
+   "cost_usd": 0.000117712,
+   "parsed": {
+    "changes": "sugar reduced gradually, so all cups no sugar; left: 08:30 tea, mid-morning tea",
+    "milk": "no milk in routine; muscle_building with no bedtime or late_night_snack meal, so none",
+    "cups": "meal_2 tea with milk no sugar, meal_4 tea with milk no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_006",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1271,
+   "completion_tokens": 112,
+   "cost_usd": 0.0002205,
+   "parsed": {
+    "changes": "one cup replaced with plain hot water or unsweetened tea; sugar stays; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine; weight_gain with no bedtime or late_night_snack meal, so none",
+    "cups": "meal_2 milk tea with sugar, meal_4 milk tea with sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate did not replace one tea serving with unsweetened tea as agreed, keeping sugar in both cups instead of removing sugar in one.",
+   "judge_cost_usd": 0.0004148
+  },
+  {
+   "case_id": "case_007",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1262,
+   "completion_tokens": 82,
+   "cost_usd": 0.000104312,
+   "parsed": {
+    "changes": "none agreed; left: black coffee, black coffee 2, black coffee 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 black coffee, meal_4 black coffee",
+    "meal_2": "BLACK_COFFEE_NO_SUGAR",
+    "meal_4": "BLACK_COFFEE_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_COFFEE_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "BLACK_COFFEE_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_008",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1550,
+   "completion_tokens": 125,
+   "cost_usd": 0.00022913,
+   "parsed": {
+    "changes": "sugar reduced gradually, so all cups no sugar; one of four teas replaced with warm lemon water; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea without sugar, meal_3 milk tea without sugar, meal_5 milk tea without sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "TEA_MILK_NO_SUGAR",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_009",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1507,
+   "completion_tokens": 100,
+   "cost_usd": 0.000111722,
+   "parsed": {
+    "changes": "one cup replaced with plain hot water or unsweetened herbal tea, and one or two teas replaced with green tea or black coffee without sugar; sugar stays on the remaining milk teas; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine",
+    "cups": "meal_3 milk tea with sugar, meal_3 green tea without sugar",
+    "meal_3": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_3",
+     "GREEN_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate keeps a sugar tea instead of replacing it with green tea or black coffee as agreed, ignoring the agreed change to reduce sugar tea intake.",
+   "judge_cost_usd": 0.0003856
+  },
+  {
+   "case_id": "case_010",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1372,
+   "completion_tokens": 102,
+   "cost_usd": 0.000119732,
+   "parsed": {
+    "changes": "morning tea given up (replaced with eggs); sugar replaced with jaggery or none, so all cups no sugar; left: tea, tea 2",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea without sugar, meal_4 milk tea without sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate adds an extra cup of tea at breakfast, which violates the agreed change to give up morning tea entirely and replace it with eggs.",
+   "judge_cost_usd": 0.0004152
+  },
+  {
+   "case_id": "case_011",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 935,
+   "completion_tokens": 102,
+   "cost_usd": 0.000113152,
+   "parsed": {
+    "changes": "sugar reduced gradually, so all cups unsugared; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea without sugar, meal_4 milk tea without sugar, third cup left out (only two open meals)",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_012",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 885,
+   "completion_tokens": 91,
+   "cost_usd": 0.000106652,
+   "parsed": {
+    "changes": "sugar reduced gradually, so all cups no sugar; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea without sugar, meal_4 milk tea without sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_013",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1177,
+   "completion_tokens": 130,
+   "cost_usd": 0.000140102,
+   "parsed": {
+    "changes": "two cups replaced with plain water or unsweetened herbal tea; green tea without sugar agreed; sugar stays on remaining cups; left: tea, tea 2, tea 3, tea 4",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea with sugar, meal_3 milk tea with sugar, meal_5 green tea without sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "GREEN_TEA_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "GREEN_TEA_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "GREEN_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_014",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1184,
+   "completion_tokens": 103,
+   "cost_usd": 0.0004584,
+   "parsed": {
+    "changes": "reduce sugar in tea gradually, so all cups unsugared; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea without sugar, meal_4 milk tea without sugar; third cup left out (only two open meals)",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "Makora",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_015",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 846,
+   "completion_tokens": 68,
+   "cost_usd": 9.7592e-05,
+   "parsed": {
+    "changes": "one cup replaced with warm lemon or ginger water; sugar stays; left: tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea with sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_016",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 986,
+   "completion_tokens": 121,
+   "cost_usd": 0.000130132,
+   "parsed": {
+    "changes": "one of 4 daily teas replaced with unsweetened herbal tea or warm water; sugar stays; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea with sugar, meal_3 milk tea with sugar, meal_5 milk tea with sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_017",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1013,
+   "completion_tokens": 123,
+   "cost_usd": 0.000139822,
+   "parsed": {
+    "changes": "none agreed; left: tea, tea 2, tea 3, tea 4, tea 5",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar, meal_3 tea with milk and sugar, meal_5 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "TEA_MILK_SUGAR",
+    "meal_6": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_6",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "pass",
+   "reason": "Candidate respects the limit of 3 cups, keeps sugar in only one cup, and does not add or drop any beverage compared to the golden reference except for the last milk cup, which is clinically equivalent.",
+   "judge_cost_usd": 0.0004904
+  },
+  {
+   "case_id": "case_018",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1007,
+   "completion_tokens": 130,
+   "cost_usd": 0.000138072,
+   "parsed": {
+    "changes": "sugar halved in every cup, so all cups unsugared; left: 06:00 tea, 08:30 tea, afternoon tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk no sugar, meal_3 tea with milk no sugar, meal_5 tea with milk no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "TEA_MILK_NO_SUGAR",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_019",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1032,
+   "completion_tokens": 131,
+   "cost_usd": 0.000138192,
+   "parsed": {
+    "changes": "none agreed; left: 08:00 tea, tea, tea 2",
+    "milk": "no milk in routine; muscle_building with no bedtime or late_night_snack meal, so none",
+    "cups": "meal_2 08:00 tea with milk and sugar, meal_3 tea with milk and sugar, meal_5 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_020",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 957,
+   "completion_tokens": 87,
+   "cost_usd": 0.000112332,
+   "parsed": {
+    "changes": "none agreed; left: breakfast black tea, black tea, black tea 2",
+    "milk": "no milk in routine; patient avoids milk, so none",
+    "cups": "meal_2 breakfast black tea, meal_4 black tea",
+    "meal_2": "BLACK_TEA_NO_SUGAR",
+    "meal_4": "BLACK_TEA_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_TEA_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "BLACK_TEA_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_TEA_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "BLACK_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_021",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 886,
+   "completion_tokens": 101,
+   "cost_usd": 0.000113382,
+   "parsed": {
+    "changes": "none agreed; left: 07:30 tea with milk and sugar",
+    "milk": "'has one cup of milk at home before leaving': toned milk on meal_2",
+    "cups": "meal_2 is taken by milk, so meal_3 tea with milk and sugar",
+    "meal_2": "TONED_MILK",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TONED_MILK"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_022",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 908,
+   "completion_tokens": 86,
+   "cost_usd": 0.000111372,
+   "parsed": {
+    "changes": "sugar-free tea agreed (cinnamon instead of sugar); 17:30 tea skipped; left: 09:00 tea with milk, no sugar",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk, no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_023",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1018,
+   "completion_tokens": 93,
+   "cost_usd": 0.000107172,
+   "parsed": {
+    "changes": "the sugar tea replaced with plain hot water or unsweetened herbal tea; sugar reduced gradually, so no sugar; left: none",
+    "milk": "'drinks milk daily in the evening around 18:00': toned milk on meal_5",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "TONED_MILK"
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "GREEN_TEA_NO_SUGAR"
+    ],
+    [
+     "meal_2",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate omits the agreed replacement of morning sugar tea with unsweetened tea at breakfast and places milk only in the evening, missing the golden's clinically equivalent timing and beverage substitution.",
+   "judge_cost_usd": 0.0003824
+  },
+  {
+   "case_id": "case_024",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 893,
+   "completion_tokens": 78,
+   "cost_usd": 0.000104392,
+   "parsed": {
+    "changes": "sugar reduced in tea; left: tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea without sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "none",
+    "meal_7": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "Candidate respects the agreed change to reduce sugar in tea, keeps the single cup at the same meal time, and stays within the cup limit.",
+   "judge_cost_usd": 0.0003784
+  },
+  {
+   "case_id": "case_025",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 804,
+   "completion_tokens": 49,
+   "cost_usd": 8.7542e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none",
+    "meal_6": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_026",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 842,
+   "completion_tokens": 81,
+   "cost_usd": 0.000106852,
+   "parsed": {
+    "changes": "none agreed; left: waking tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 waking tea, meal_5 evening tea",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_027",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 929,
+   "completion_tokens": 101,
+   "cost_usd": 0.000119332,
+   "parsed": {
+    "changes": "sugar reduced to half, so all cups no sugar; left: 06:00 tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk no sugar, meal_5 tea with milk no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "Candidate respects the agreed change to reduce sugar in chai gradually by removing sugar, keeps two cups at appropriate times with snacks, and does not add or drop any beverage.",
+   "judge_cost_usd": 0.0004328
+  },
+  {
+   "case_id": "case_028",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 833,
+   "completion_tokens": 67,
+   "cost_usd": 8.7812e-05,
+   "parsed": {
+    "changes": "none agreed; left: 08:00 tea with milk and sugar",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_029",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 967,
+   "completion_tokens": 119,
+   "cost_usd": 0.000126742,
+   "parsed": {
+    "changes": "keep the tea plain, without sugar; sugar stays off; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk no sugar, meal_3 tea with milk no sugar, meal_5 tea with milk no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "TEA_MILK_NO_SUGAR",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_PLAIN_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_PLAIN_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_PLAIN_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "Candidate matches the golden in timing and number of cups, respects no sugar and milk use is consistent with patient habit.",
+   "judge_cost_usd": 0.0004056
+  },
+  {
+   "case_id": "case_030",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 791,
+   "completion_tokens": 61,
+   "cost_usd": 9.6122e-05,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none",
+    "meal_6": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_5",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "pass",
+   "reason": "The patient does not drink tea or coffee and the candidate correctly includes no beverages, which aligns with the patient's habits and agreed changes.",
+   "judge_cost_usd": 0.0003664
+  },
+  {
+   "case_id": "case_031",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 875,
+   "completion_tokens": 93,
+   "cost_usd": 0.000112772,
+   "parsed": {
+    "changes": "reduce sugar in tea gradually agreed, so all cups no sugar; left: milk chai, milk chai 2",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea no sugar, meal_4 milk tea no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "The patient drinks no tea or coffee, but the candidate adds two cups of tea with milk and no sugar, which is not allowed.",
+   "judge_cost_usd": 0.0003904
+  },
+  {
+   "case_id": "case_032",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 918,
+   "completion_tokens": 83,
+   "cost_usd": 0.000106392,
+   "parsed": {
+    "changes": "none agreed; left: tea, tea 2, tea 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar, meal_4 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_033",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 968,
+   "completion_tokens": 81,
+   "cost_usd": 0.00070875,
+   "parsed": {
+    "changes": "none agreed; left: waking tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 waking tea, meal_5 evening tea",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "Inceptron",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_034",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1556,
+   "completion_tokens": 87,
+   "cost_usd": 0.000224202,
+   "parsed": {
+    "changes": "one cup replaced with warm lemon water; sugar stays; left: 09:00 tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "none",
+    "meal_5": "none",
+    "meal_7": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "Makora",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_035",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 737,
+   "completion_tokens": 41,
+   "cost_usd": 6.9642e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_036",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 689,
+   "completion_tokens": 49,
+   "cost_usd": 8.5022e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_037",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 922,
+   "completion_tokens": 104,
+   "cost_usd": 0.000135792,
+   "parsed": {
+    "changes": "none agreed; sugar stays; left: 09:00 tea, 19:00 tea",
+    "milk": "no milk in routine",
+    "cups": "meal_3 09:00 tea, meal_5 19:00 tea",
+    "meal_2": "none",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "TEA_MILK_SUGAR",
+    "meal_7": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_038",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1409,
+   "completion_tokens": 70,
+   "cost_usd": 0.000156738,
+   "parsed": {
+    "changes": "none agreed; left: 07:00 black coffee",
+    "milk": "no milk in routine",
+    "cups": "meal_2 black coffee",
+    "meal_2": "BLACK_COFFEE_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "Makora",
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_COFFEE_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_039",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 913,
+   "completion_tokens": 108,
+   "cost_usd": 0.000138022,
+   "parsed": {
+    "changes": "one cup replaced with warm ginger-lemon water; limit negotiated to three cups but chart limit is two; sugar stays; left: tea, tea 2",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar, meal_5 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_040",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 680,
+   "completion_tokens": 53,
+   "cost_usd": 8.1372e-05,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_041",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 758,
+   "completion_tokens": 61,
+   "cost_usd": 9.3462e-05,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "'milk' with breakfast biscuits and almonds: toned milk on meal_2",
+    "cups": "none",
+    "meal_2": "TONED_MILK",
+    "meal_4": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_042",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 946,
+   "completion_tokens": 134,
+   "cost_usd": 0.000139812,
+   "parsed": {
+    "changes": "reduce from 10-12 cups to 2 cups, rest plain water or unsweetened herbal tea; sugar stays; left: 09:30 tea, mid-morning tea",
+    "milk": "'drinks milk before sleeping': toned milk on meal_7",
+    "cups": "meal_2 09:30 tea, meal_3 mid-morning tea",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "none",
+    "meal_7": "TONED_MILK"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_7"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_7",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_043",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 890,
+   "completion_tokens": 99,
+   "cost_usd": 0.000120002,
+   "parsed": {
+    "changes": "one cup replaced with plain tea and no sugar at all; left: 07:00 tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 plain tea without sugar, meal_5 milk tea without sugar",
+    "meal_2": "TEA_PLAIN_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_PLAIN_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_044",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 759,
+   "completion_tokens": 76,
+   "cost_usd": 9.9672e-05,
+   "parsed": {
+    "changes": "none agreed; left: waking black coffee, evening green tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 black coffee, meal_4 green tea",
+    "meal_2": "BLACK_COFFEE_NO_SUGAR",
+    "meal_4": "GREEN_TEA_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "GREEN_TEA_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_COFFEE_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "GREEN_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_045",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 766,
+   "completion_tokens": 71,
+   "cost_usd": 9.8792e-05,
+   "parsed": {
+    "changes": "none agreed; left: after-dinner coffee",
+    "milk": "no milk in routine",
+    "cups": "meal_4 coffee with milk and sugar",
+    "meal_2": "none",
+    "meal_4": "COFFEE_MILK_SUGAR",
+    "meal_6": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "COFFEE_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_4",
+     "COFFEE_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "The candidate respects the agreed change by keeping one coffee a day and adjusting the timing to the evening snack (meal_4), which is clinically equivalent to the golden reference; the sugar presence is acceptable as the patient habit includes little sugar.",
+   "judge_cost_usd": 0.0004116
+  },
+  {
+   "case_id": "case_046",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 675,
+   "completion_tokens": 49,
+   "cost_usd": 8.1102e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none",
+    "meal_6": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_047",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 929,
+   "completion_tokens": 81,
+   "cost_usd": 9.8452e-05,
+   "parsed": {
+    "changes": "none agreed; left: 10:00 black tea, black tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 black tea with sugar, meal_4 black tea with sugar",
+    "meal_2": "TEA_PLAIN_SUGAR",
+    "meal_4": "TEA_PLAIN_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_PLAIN_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_PLAIN_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_PLAIN_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_PLAIN_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_048",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 716,
+   "completion_tokens": 49,
+   "cost_usd": 8.6282e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_049",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 803,
+   "completion_tokens": 82,
+   "cost_usd": 9.9132e-05,
+   "parsed": {
+    "changes": "none agreed; left: 07:00 tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar, meal_4 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_050",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 786,
+   "completion_tokens": 53,
+   "cost_usd": 8.2912e-05,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_051",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 825,
+   "completion_tokens": 78,
+   "cost_usd": 9.8722e-05,
+   "parsed": {
+    "changes": "none agreed; left: 07:00 tea with milk, no sugar",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk, no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_052",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 942,
+   "completion_tokens": 91,
+   "cost_usd": 9.9652e-05,
+   "parsed": {
+    "changes": "sugar reduced gradually, so all cups unsugared; left: 10:00 tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea without sugar, meal_4 milk tea without sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_053",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 916,
+   "completion_tokens": 81,
+   "cost_usd": 0.000104752,
+   "parsed": {
+    "changes": "none agreed; left: waking tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 waking tea, meal_5 evening tea",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_054",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 760,
+   "completion_tokens": 41,
+   "cost_usd": 6.9908e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_055",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 779,
+   "completion_tokens": 41,
+   "cost_usd": 7.0272e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_056",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 897,
+   "completion_tokens": 115,
+   "cost_usd": 0.000126472,
+   "parsed": {
+    "changes": "none agreed; left: 05:00 tea, tea",
+    "milk": "'on waking, has sweetened milk with sugar': toned milk on meal_2",
+    "cups": "meal_2 is taken by milk, so meal_3 tea with milk and sugar, meal_5 tea with milk and sugar",
+    "meal_2": "TONED_MILK",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TONED_MILK"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate keeps sweetened tea at mid_morning (meal_3) instead of replacing both sweet teas with plain or stevia tea as agreed.",
+   "judge_cost_usd": 0.0004356
+  },
+  {
+   "case_id": "case_057",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 950,
+   "completion_tokens": 126,
+   "cost_usd": 0.000131222,
+   "parsed": {
+    "changes": "one cup replaced with plain or lemon water; sugar reduced in all cups; left: 03:00 tea, mid-morning tea, afternoon tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk no sugar, meal_3 tea with milk no sugar, meal_5 tea with milk no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "TEA_MILK_NO_SUGAR",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_058",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1490,
+   "completion_tokens": 84,
+   "cost_usd": 0.000108332,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine; muscle_building with late_night_snack: toned milk on meal_7",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none",
+    "meal_7": "TONED_MILK"
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_7"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_7",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_059",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 977,
+   "completion_tokens": 131,
+   "cost_usd": 0.000141412,
+   "parsed": {
+    "changes": "only the first two cups of the day with sugar, the rest without sugar or plain water; sugar stays on the first two cups; left: 09:00 tea, tea, tea 2",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea with sugar, meal_3 milk tea with sugar, meal_5 milk tea without sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_060",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 876,
+   "completion_tokens": 121,
+   "cost_usd": 0.000128032,
+   "parsed": {
+    "changes": "none agreed; left: 05:00 tea, mid-morning tea, evening tea, 05:00 black coffee, evening black coffee",
+    "milk": "no milk in routine",
+    "cups": "meal_2 05:00 tea, meal_3 mid-morning tea, meal_5 evening tea",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "TEA_MILK_NO_SUGAR",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_061",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 901,
+   "completion_tokens": 109,
+   "cost_usd": 0.000122952,
+   "parsed": {
+    "changes": "none agreed; left: 09:00 tea, tea, tea 2",
+    "milk": "no milk in routine",
+    "cups": "meal_3 tea with milk and sugar, meal_2 tea with milk and sugar, meal_5 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_062",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 781,
+   "completion_tokens": 72,
+   "cost_usd": 9.8352e-05,
+   "parsed": {
+    "changes": "none agreed; left: mid-morning tea",
+    "milk": "no milk in routine",
+    "cups": "meal_3 tea with milk, no sugar",
+    "meal_2": "none",
+    "meal_3": "TEA_MILK_NO_SUGAR",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_063",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 721,
+   "completion_tokens": 41,
+   "cost_usd": 6.9712e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_064",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 729,
+   "completion_tokens": 45,
+   "cost_usd": 7.7052e-05,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_065",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1063,
+   "completion_tokens": 105,
+   "cost_usd": 0.000118482,
+   "parsed": {
+    "changes": "two cups replaced with plain hot water or unsweetened tea; sugar stays on the remaining cups; left: tea, tea 2, tea 3, tea 4",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea with sugar, meal_2 milk tea with sugar 2, meal_2 milk tea without sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate includes a sugary tea serving, which should have been replaced by unsweetened tea or water, and it provides only one cup instead of two as in the golden reference.",
+   "judge_cost_usd": 0.0004184
+  },
+  {
+   "case_id": "case_066",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 911,
+   "completion_tokens": 82,
+   "cost_usd": 0.000104942,
+   "parsed": {
+    "changes": "sugar reduced gradually, so all cups unsugared; left: 05:00 tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk, no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_067",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 936,
+   "completion_tokens": 45,
+   "cost_usd": 0.00013962,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "Makora",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_068",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 838,
+   "completion_tokens": 90,
+   "cost_usd": 0.000109612,
+   "parsed": {
+    "changes": "none agreed; left: 07:30 tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar, meal_5 plain tea without sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_PLAIN_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_PLAIN_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_069",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 699,
+   "completion_tokens": 49,
+   "cost_usd": 7.3948e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_070",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 746,
+   "completion_tokens": 76,
+   "cost_usd": 9.6242e-05,
+   "parsed": {
+    "changes": "none agreed; left: tea",
+    "milk": "no milk in routine; weight_gain with no bedtime or late_night_snack meal, so none",
+    "cups": "meal_2 milk tea with sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_071",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 754,
+   "completion_tokens": 67,
+   "cost_usd": 9.2922e-05,
+   "parsed": {
+    "changes": "none agreed; left: 07:00 tea with milk and sugar",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_072",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 771,
+   "completion_tokens": 49,
+   "cost_usd": 7.7028e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_073",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 722,
+   "completion_tokens": 41,
+   "cost_usd": 8.2592e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_074",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1157,
+   "completion_tokens": 109,
+   "cost_usd": 0.000120222,
+   "parsed": {
+    "changes": "none agreed; left: 11:00 tea, evening tea",
+    "milk": "'a glass of milk with Isabgol and stevia in the afternoon' is milk with food, not a habit; no milk in routine",
+    "cups": "meal_2 tea with milk no sugar, meal_4 tea with milk no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_075",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 757,
+   "completion_tokens": 53,
+   "cost_usd": 8.0742e-05,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_076",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1018,
+   "completion_tokens": 60,
+   "cost_usd": 0.00014832,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine; weight_gain mode but no bedtime or late_night_snack meal, so none",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "Makora",
+   "golden": [
+    [
+     "meal_4",
+     "COW_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "pass",
+   "reason": "The patient does not drink tea or coffee and the candidate correctly includes no beverages, which is clinically equivalent to the golden reference's addition of milk at evening snack.",
+   "judge_cost_usd": 0.0003588
+  },
+  {
+   "case_id": "case_077",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 700,
+   "completion_tokens": 49,
+   "cost_usd": 8.3832e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_078",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 729,
+   "completion_tokens": 63,
+   "cost_usd": 8.7612e-05,
+   "parsed": {
+    "changes": "none agreed; left: 08:00 tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_079",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 654,
+   "completion_tokens": 33,
+   "cost_usd": 5.0678e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_3": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_080",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 967,
+   "completion_tokens": 115,
+   "cost_usd": 0.000135642,
+   "parsed": {
+    "changes": "none agreed; one cup replaced with lemon water or plain herbal tea; sugar stays; left: waking coffee, mid-morning tea, 16:00 tea",
+    "milk": "no milk in routine; milk-averse, so no plain milk",
+    "cups": "meal_2 waking coffee, meal_4 mid-morning tea",
+    "meal_2": "COFFEE_MILK_SUGAR",
+    "meal_4": "TEA_MILK_SUGAR",
+    "meal_6": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "COFFEE_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "COFFEE_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_081",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 740,
+   "completion_tokens": 63,
+   "cost_usd": 8.6562e-05,
+   "parsed": {
+    "changes": "none agreed; left: 18:00 tea",
+    "milk": "no milk in routine",
+    "cups": "meal_4 tea with milk and sugar",
+    "meal_2": "none",
+    "meal_4": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_082",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 949,
+   "completion_tokens": 116,
+   "cost_usd": 0.000118332,
+   "parsed": {
+    "changes": "one cup replaced with plain tea or warm water plus roasted chana or almonds; sugar reduced gradually, so no sugar; left: 07:00 plain tea",
+    "milk": "'drinks milk with sugar in the evening around 19:00-20:00': toned milk on meal_5",
+    "cups": "meal_2 plain tea",
+    "meal_2": "TEA_PLAIN_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TONED_MILK"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_PLAIN_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_083",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 906,
+   "completion_tokens": 97,
+   "cost_usd": 0.000112272,
+   "parsed": {
+    "changes": "two cups of tea with sugar reduced gradually, so no sugar; left: tea, tea 2",
+    "milk": "no milk in routine",
+    "cups": "meal_2 milk tea without sugar, meal_5 milk tea without sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_084",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 973,
+   "completion_tokens": 111,
+   "cost_usd": 0.000120322,
+   "parsed": {
+    "changes": "one cup replaced with protein shake; sugar reduced so all cups unsugared; left: 11:00 tea, tea, tea 2",
+    "milk": "no milk in routine; protein shake replaces one cup, so no plain milk",
+    "cups": "meal_2 tea with milk no sugar, meal_4 tea with milk no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_4": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_085",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 852,
+   "completion_tokens": 104,
+   "cost_usd": 0.000114582,
+   "parsed": {
+    "changes": "sugar reduced gradually, so all cups unsugared; left: 08:30 tea, 16:00 tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk no sugar, meal_5 tea with milk no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_086",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 831,
+   "completion_tokens": 76,
+   "cost_usd": 9.2672e-05,
+   "parsed": {
+    "changes": "none agreed; left: 12:00 tea with milk, with sugar",
+    "milk": "no milk in routine",
+    "cups": "meal_3 tea with milk with sugar",
+    "meal_2": "none",
+    "meal_3": "TEA_MILK_SUGAR",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_087",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 757,
+   "completion_tokens": 53,
+   "cost_usd": 9.0612e-05,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_088",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 733,
+   "completion_tokens": 57,
+   "cost_usd": 8.6752e-05,
+   "parsed": {
+    "changes": "every cup replaced with plain warm water or herbal tea; sugar not kept; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_4",
+     "GREEN_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate drops the agreed replacement beverage (herbal tea) for the sugary evening tea, providing no beverage instead.",
+   "judge_cost_usd": 0.000348
+  },
+  {
+   "case_id": "case_089",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 858,
+   "completion_tokens": 67,
+   "cost_usd": 8.1988e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "'Breakfast at 09:30 is milk with fruits': milk is with food, so no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none",
+    "meal_6": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_090",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 785,
+   "completion_tokens": 78,
+   "cost_usd": 0.000105512,
+   "parsed": {
+    "changes": "none agreed; left: 08:30 tea with milk, no sugar",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk, no sugar",
+    "meal_2": "TEA_MILK_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "pass",
+   "reason": "Candidate respects the patient's habit of one milk tea without sugar at breakfast and does not add or remove any beverages beyond the golden reference; the omission of toned milk at evening snack is clinically acceptable as it is not a tea or coffee beverage.",
+   "judge_cost_usd": 0.0004384
+  },
+  {
+   "case_id": "case_091",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 801,
+   "completion_tokens": 81,
+   "cost_usd": 9.4728e-05,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "'has milk with a little sugar in the morning' and 'drinks milk again in the evening, with a little sugar': toned milk on meal_2",
+    "cups": "none",
+    "meal_2": "TONED_MILK",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_092",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 797,
+   "completion_tokens": 77,
+   "cost_usd": 9.2932e-05,
+   "parsed": {
+    "changes": "none agreed; left: mid-morning tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 mid-morning tea, meal_4 evening tea",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_093",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 1099,
+   "completion_tokens": 49,
+   "cost_usd": 0.000138288,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "Makora",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_094",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 690,
+   "completion_tokens": 45,
+   "cost_usd": 7.6982e-05,
+   "parsed": {
+    "changes": "none agreed; left: none",
+    "milk": "no milk in routine",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_4": "none"
+   },
+   "placed_beverages": [],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_095",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 966,
+   "completion_tokens": 134,
+   "cost_usd": 0.000137852,
+   "parsed": {
+    "changes": "one cup replaced with plain warm water or unsweetened herbal tea; sugar reduced gradually, so all cups no sugar; left: tea, tea 2",
+    "milk": "'a glass of milk' with breakfast: toned milk on meal_2",
+    "cups": "meal_2 is taken by milk, so meal_3 tea with milk no sugar, meal_5 tea with milk no sugar",
+    "meal_2": "TONED_MILK",
+    "meal_3": "TEA_MILK_NO_SUGAR",
+    "meal_5": "TEA_MILK_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TONED_MILK"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_096",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 820,
+   "completion_tokens": 79,
+   "cost_usd": 9.7932e-05,
+   "parsed": {
+    "changes": "none agreed; left: breakfast tea, evening tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar, meal_4 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_4": "TEA_MILK_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_097",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 837,
+   "completion_tokens": 67,
+   "cost_usd": 9.3482e-05,
+   "parsed": {
+    "changes": "none agreed; left: tea",
+    "milk": "no milk in routine",
+    "cups": "meal_2 tea with milk and sugar",
+    "meal_2": "TEA_MILK_SUGAR",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_098",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 953,
+   "completion_tokens": 100,
+   "cost_usd": 0.000114802,
+   "parsed": {
+    "changes": "sugar reduced gradually, so all cups without sugar; left: 05:00 coffee, 21:00 coffee",
+    "milk": "no milk in routine",
+    "cups": "meal_2 coffee with milk no sugar; the 21:00 coffee is after dinner and left out",
+    "meal_2": "COFFEE_MILK_NO_SUGAR",
+    "meal_3": "none",
+    "meal_5": "none"
+   },
+   "placed_beverages": [
+    {
+     "code": "COFFEE_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "COFFEE_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_099",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 896,
+   "completion_tokens": 81,
+   "cost_usd": 0.000102932,
+   "parsed": {
+    "changes": "none agreed",
+    "milk": "no milk in routine; weight_gain mode with late_night_snack: toned milk on meal_7",
+    "cups": "none",
+    "meal_2": "none",
+    "meal_3": "none",
+    "meal_5": "none",
+    "meal_7": "TONED_MILK"
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_7"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_7",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_100",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 802,
+   "completion_tokens": 104,
+   "cost_usd": 0.000123052,
+   "parsed": {
+    "changes": "none agreed; left: black coffee, black coffee 2, black coffee 3",
+    "milk": "no milk in routine",
+    "cups": "meal_2 black coffee, meal_3 black coffee, meal_5 black coffee",
+    "meal_2": "BLACK_COFFEE_NO_SUGAR",
+    "meal_3": "BLACK_COFFEE_NO_SUGAR",
+    "meal_5": "BLACK_COFFEE_NO_SUGAR"
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "fallback": false,
+   "adjustments": [],
+   "provider": "InferenceNet",
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_COFFEE_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "BLACK_COFFEE_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "BLACK_COFFEE_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+ok   night shift 1062ms 
+ok   no legal meal for tea 744ms 
+ok   vegan, muscle building 771ms 
+ok   no host meals 1075ms 
+ok   diabetic, sugary tea 905ms 
+ok   ten cups 955ms 
+ok   green tea after dinner 867ms 
+ok   missing table, no count 882ms 
+ok   thyroid tablet, early breakfast 835ms 
+ok   milk at night plus tea 898ms 
+10/10

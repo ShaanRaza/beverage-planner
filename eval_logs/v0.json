@@ -1,0 +1,6920 @@
+{
+ "summary": {
+  "cases": 100,
+  "contract_pass_final": 99,
+  "contract_pass_attempt_1": 93,
+  "exhausted": 1,
+  "fallback_used": 0,
+  "retries": 10,
+  "p50_ms": 13450,
+  "p95_ms": 96860,
+  "max_ms": 190215,
+  "avg_completion_tokens": 5327.9,
+  "planner_cost_usd": 0.21343,
+  "judge_cost_usd": 0.0114,
+  "quality_all": {
+   "n": 100,
+   "exact_golden_match": 71,
+   "same_meals_as_golden": 87,
+   "exact_or_judge_pass": 79,
+   "judged": 100
+  },
+  "quality_failing_in_prod": {
+   "n": 21,
+   "exact_golden_match": 12,
+   "same_meals_as_golden": 17,
+   "exact_or_judge_pass": 13,
+   "judged": 21
+  },
+  "quality_regression": {
+   "n": 79,
+   "exact_golden_match": 59,
+   "same_meals_as_golden": 70,
+   "exact_or_judge_pass": 66,
+   "judged": 79
+  }
+ },
+ "rows": [
+  {
+   "case_id": "case_001",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 2,
+   "refusals": [
+    [
+     "tea_coffee rows must name each cup exactly once: none"
+    ]
+   ],
+   "latency_ms": 35603,
+   "completion_tokens": 7591,
+   "cost_usd": 0.003362843,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks no tea or coffee, so there are no current cups.",
+     "No plain milk is reported, and the weight-loss goal does not require added milk.",
+     "No beverages are attached to meals."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the weight-loss goal does not require added milk."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups to place.",
+     "No plain milk is needed.",
+     "No beverages are attached."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "The patient habitually drinks about 20-21 cups of milk chai with sugar daily and no agreed changes were made; the candidate omits all tea servings, dropping beverages the patient should keep.",
+   "judge_cost_usd": 0.0003468
+  },
+  {
+   "case_id": "case_002",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 37619,
+   "completion_tokens": 7761,
+   "cost_usd": 0.0023578472,
+   "parsed": {
+    "reasoning": [
+     "The patient currently drinks four milk chais: two with sugar on waking at 06:00, one more with sugar later, and one without sugar, with the agreed change keeping one cup as milk chai without sugar.",
+     "No plain milk is reported in the recall or agreed changes, and the goal is weight loss in default mode, so no milk row is needed.",
+     "The first 06:00 tea is placed with breakfast at 07:30 after the waking gap, the no-sugar tea is placed with evening_snack at 14:00, and the other two cups are not given under the two-cup limit."
+    ],
+    "current_cups": [
+     {
+      "cup": "06:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "06:00"
+     },
+     {
+      "cup": "06:00 tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "06:00"
+     },
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported in the recall or agreed changes, and weight-gain or muscle-building milk is not indicated."
+    },
+    "placement_reasoning": [
+     "The first 06:00 tea moves to breakfast at 07:30, which is after the 30-minute waking gap and gives it a snack.",
+     "The no-sugar tea 2 has no stated time, so it joins evening_snack at 14:00, within the no-tea-before-sleep window and 6.5 hours after breakfast.",
+     "The second 06:00 tea is not given because only one beverage can attach to breakfast and the chart limit is two cups.",
+     "The unscheduled sugar tea is not given because the no-sugar tea already fills the second permitted cup."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "06:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "06:00 tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_003",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 34679,
+   "completion_tokens": 7586,
+   "cost_usd": 0.003992548,
+   "parsed": {
+    "reasoning": [
+     "Three cups of milk tea with sugar daily, with one agreed replacement to plain warm tea without sugar.",
+     "No plain milk is reported, and the weight-loss goal does not call for added milk.",
+     "Morning tea goes with breakfast, evening plain tea with evening_snack, and the late-night tea is not given because no late-night or bedtime meal exists."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "plain warm tea, no sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported, and the weight-loss goal does not call for added milk."
+    },
+    "placement_reasoning": [
+     "Morning tea joins breakfast at 11:00, after the 30-minute waking gap.",
+     "Evening plain tea joins evening_snack at 17:45, well before the 4-hour pre-sleep cutoff.",
+     "Late-night tea is not given because there is no late_night_snack or bedtime meal to host it."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_PLAIN_NO_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_PLAIN_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_004",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 3,
+   "refusals": [
+    [
+     "tea_coffee rows must name each cup exactly once: after-dinner tea"
+    ],
+    [
+     "tea_coffee rows must name each cup exactly once: after-dinner tea"
+    ]
+   ],
+   "latency_ms": 37946,
+   "completion_tokens": 7449,
+   "cost_usd": 0.003344998,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks one cup of milk tea with sugar after dinner, and the agreed change replaces that sugary tea with a cup of warm ginger water.",
+     "No plain milk is drunk on its own in the recall, and since the planned structure has no bedtime or late-night snack meal, the weight-gain milk has no host meal and is not given.",
+     "The after-dinner tea is replaced by ginger water, so it is not given, and no milk row is added."
+    ],
+    "current_cups": [
+     {
+      "cup": "after-dinner tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "after dinner"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is taken now, and there is no bedtime or late-night snack meal to host a weight-gain milk."
+    },
+    "placement_reasoning": [
+     "The only cup is the after-dinner milk tea with sugar, which the agreed change swaps for warm ginger water, so it is not given.",
+     "No plain milk is drunk now and no bedtime or late-night snack slot exists, so no milk is placed.",
+     "With the tea replaced and no milk, no beverage attaches to breakfast or evening_snack."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "after-dinner tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate drops the agreed replacement of after-dinner sugary tea with warm ginger water and provides no beverage, missing the required ginger water cup.",
+   "judge_cost_usd": 0.0003448
+  },
+  {
+   "case_id": "case_005",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 32978,
+   "completion_tokens": 11413,
+   "cost_usd": 0.0034901388,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar, one at 08:30 and one mid-morning; the agreed change is to reduce sugar gradually.",
+     "No plain milk is drunk now, and the agreed morning milk is optional and taken with almonds; no bedtime or late-night snack meal exists for muscle-building milk.",
+     "The 08:30 tea joins breakfast at meal_2, the mid-morning tea has no matching host meal and is not given, and no milk row is added."
+    ],
+    "current_cups": [
+     {
+      "cup": "08:30 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "08:30"
+     },
+     {
+      "cup": "mid-morning tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "mid-morning"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient does not drink plain milk now, and no bedtime or late-night snack meal is planned for muscle-building milk."
+    },
+    "placement_reasoning": [
+     "The 08:30 tea is placed with breakfast at meal_2, 30 minutes after waking.",
+     "The mid-morning tea has no matching host meal and is not given.",
+     "No plain milk row is added because no suitable bedtime or late-night snack meal exists."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "08:30 tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "mid-morning tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate drops one tea cup that the patient habitually drinks and agreed to keep, reducing from 2 to 1 cup, which is not allowed.",
+   "judge_cost_usd": 0.0003876
+  },
+  {
+   "case_id": "case_006",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 42453,
+   "completion_tokens": 11496,
+   "cost_usd": 0.004710172,
+   "parsed": {
+    "reasoning": [
+     "Four cups of milk tea with sugar daily, with one serving replaced by unsweetened tea per the agreed change.",
+     "No plain milk is drunk now, and weight-gain milk cannot be placed because there is no bedtime or late-night snack meal.",
+     "Morning milk tea joins meal_2, evening unsweetened tea joins meal_4, and the other two cups are not_given due to the two-host-meal limit."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "unsweetened tea",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "tea 4",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not mentioned"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk in recall; weight-gain milk cannot attach because no bedtime or late-night snack meal exists."
+    },
+    "placement_reasoning": [
+     "Morning milk tea joins meal_2 breakfast at 10:30, the first allowed cup after the 30-minute wake gap.",
+     "Evening unsweetened tea joins meal_4 evening_snack at 16:00, more than 2 hours after the morning cup and before the 4-hour pre-sleep cutoff.",
+     "Tea 2 and tea 4 are not_given because only meal_2 and meal_4 can host beverages and each takes at most one."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_PLAIN_NO_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 4",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "The candidate respects the agreed change by replacing one tea with unsweetened plain tea at the same time (meal_4), keeps the other tea with milk and sugar at meal_2, and stays within the 3-cup limit.",
+   "judge_cost_usd": 0.0004484
+  },
+  {
+   "case_id": "case_007",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 21075,
+   "completion_tokens": 3414,
+   "cost_usd": 0.000994948,
+   "parsed": {
+    "reasoning": [
+     "Three black coffees without sugar are the current habit, with no agreed changes.",
+     "No plain milk is recalled or agreed, and the maintain goal does not require added milk.",
+     "First black coffee joins breakfast, second joins evening_snack, and the third is not given because only two host meals are available."
+    ],
+    "current_cups": [
+     {
+      "cup": "black coffee",
+      "drink": "black coffee, no sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "black coffee 2",
+      "drink": "black coffee, no sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "black coffee 3",
+      "drink": "black coffee, no sugar",
+      "usual_time": "not mentioned"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled or agreed, and the maintain goal does not require added milk."
+    },
+    "placement_reasoning": [
+     "First black coffee joins breakfast at 08:45, after the 30-minute waking gap.",
+     "Second black coffee joins evening_snack at 17:00, more than 4 hours before sleep.",
+     "Third black coffee is not given because each host meal can take only one beverage and no other host slot is available."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "black coffee",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "black coffee 2",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "black coffee 3",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_COFFEE_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "BLACK_COFFEE_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_008",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 21921,
+   "completion_tokens": 7524,
+   "cost_usd": 0.0023279388,
+   "parsed": {
+    "reasoning": [
+     "Four cups of milk tea with sugar daily, with one to be replaced by lemon water and sugar reduced gradually.",
+     "No plain milk is reported and the goal is weight loss, so no milk row.",
+     "Three teas go to early_morning, breakfast and evening_snack, while the fourth is not given as it is replaced by lemon water."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the goal is weight loss, so no milk row."
+    },
+    "placement_reasoning": [
+     "First tea joins early_morning at 08:00, two hours after waking and within the 30-minute gap.",
+     "Second tea joins breakfast at 10:00, exactly two hours after the first cup.",
+     "Third tea joins evening_snack at 17:00, six hours before sleep and before the 4-hour cutoff.",
+     "Fourth tea is replaced by lemon water, so it is not given."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 4",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate did not reduce sugar in tea as agreed, continuing to serve tea with sugar instead of no sugar.",
+   "judge_cost_usd": 0.000416
+  },
+  {
+   "case_id": "case_009",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 61058,
+   "completion_tokens": 10985,
+   "cost_usd": 0.0055182,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks five cups of milk tea with sugar daily, and the agreed change replaces one with unsweetened green tea.",
+     "No plain milk is drunk on its own and the goal is weight loss, so no milk row is needed.",
+     "The green tea joins evening_snack at 17:00; the other four milk teas are not given because no other eligible host meals exist."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 4",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 5",
+      "drink": "green tea, no sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk on its own and the goal is weight loss."
+    },
+    "placement_reasoning": [
+     "tea is not given because no eligible host meal remains after the evening snack.",
+     "tea 2 is not given because no eligible host meal remains after the evening snack.",
+     "tea 3 is not given because no eligible host meal remains after the evening snack.",
+     "tea 4 is not given because no eligible host meal remains after the evening snack.",
+     "tea 5, replaced with green tea, joins evening_snack at 17:00, which is not late at night."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 4",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 5",
+      "code": "GREEN_TEA_NO_SUGAR",
+      "attach_to": "meal_3"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "GREEN_TEA_NO_SUGAR",
+     "attach_to": "meal_3"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_3",
+     "GREEN_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_010",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 40051,
+   "completion_tokens": 14838,
+   "cost_usd": 0.0045251088,
+   "parsed": {
+    "reasoning": [
+     "Three cups of milk tea with sugar daily, including a 10:00 morning tea with breakfast; agreed to give up the morning tea and replace sugar with no sugar.",
+     "No plain milk in recall and goal is weight loss, so no milk row.",
+     "The 10:00 tea is not given; one unscheduled tea goes to evening_snack; the other unscheduled tea is not given due to no suitable host meal."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "unscheduled"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "unscheduled"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk in recall and goal is weight loss."
+    },
+    "placement_reasoning": [
+     "The 10:00 morning tea is given up per agreed change, so it is not given.",
+     "One unscheduled tea is placed at evening_snack (meal_4), well after the waking gap and before the 4-hour pre-sleep cutoff.",
+     "The second unscheduled tea cannot be placed because breakfast is the only other host meal and morning tea is given up, so it is not given."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "10:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_011",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 15451,
+   "completion_tokens": 3756,
+   "cost_usd": 0.002078206,
+   "parsed": {
+    "reasoning": [
+     "The patient has three cups of milk chai with sugar daily, and the agreed change is gradual sugar reduction.",
+     "No plain milk is reported and the weight-loss goal does not call for a milk supplement, so no milk row is added.",
+     "Tea goes with breakfast at meal_2, tea 2 with evening_snack at meal_4, and tea 3 is not given because no allowed host meal remains."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the goal is weight loss, so no milk supplement is needed."
+    },
+    "placement_reasoning": [
+     "The first tea attaches to breakfast at meal_2, which is after the 30-minute waking gap.",
+     "The second tea attaches to evening_snack at meal_4, more than 2 hours after the first and before the 4-hour pre-sleep cutoff.",
+     "The third tea has no remaining allowed host meal, so it is not given.",
+     "No plain milk is attached because none is reported and the goal is weight loss."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate ignores the agreed change to reduce sugar in tea and continues to provide tea with sugar.",
+   "judge_cost_usd": 0.0003716
+  },
+  {
+   "case_id": "case_012",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 30735,
+   "completion_tokens": 6646,
+   "cost_usd": 0.003386224,
+   "parsed": {
+    "reasoning": [
+     "Three cups of milk tea with sugar daily, times not specified; agreed change is to reduce sugar gradually.",
+     "No plain milk is recalled and the goal is weight loss with default mode, so no milk row is needed.",
+     "First tea goes with breakfast at 07:30, second with evening_snack at 17:15, and the third is not given because no other allowed host meal exists."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the patient is not in a weight-gain or muscle-building mode."
+    },
+    "placement_reasoning": [
+     "The first tea joins breakfast at 07:30, which is 30 minutes after waking.",
+     "The second tea joins evening_snack at 17:15, more than 2 hours later and before the 4-hour pre-sleep cutoff.",
+     "The third tea is not given because no other allowed host meal is available."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate did not reduce sugar in tea as agreed; sugar remains in both cups, violating the agreed gradual sugar reduction.",
+   "judge_cost_usd": 0.0003756
+  },
+  {
+   "case_id": "case_013",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 2,
+   "refusals": [
+    [
+     "tea_coffee rows must name each cup exactly once: tea, tea 2, tea 3, tea 4, tea 5, tea 6"
+    ]
+   ],
+   "latency_ms": 75631,
+   "completion_tokens": 20651,
+   "cost_usd": 0.005972256299999999,
+   "parsed": {
+    "reasoning": [
+     "Six cups of milk tea with sugar daily, with agreed changes to replace two sugary servings with water or unsweetened green tea and a 3-cup chart limit.",
+     "No plain milk is mentioned in the recall, and the weight-loss goal does not require a milk row.",
+     "Two milk teas with sugar go to breakfast and mid_morning, one green tea goes to evening_snack, and the remaining three cups are not given."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 4",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 5",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 6",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is mentioned in the recall, and the weight-loss goal does not require a milk row."
+    },
+    "placement_reasoning": [
+     "The first milk tea with sugar joins breakfast at 09:00, after the 30-minute waking gap.",
+     "The second milk tea with sugar joins mid_morning at 11:00, two hours after breakfast.",
+     "The green tea joins evening_snack at 16:30, before the 4-hour pre-sleep cutoff.",
+     "The remaining three cups are not given to meet the 3-cup limit and the agreed replacements."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "GREEN_TEA_NO_SUGAR",
+      "attach_to": "meal_5"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 4",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 5",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 6",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "GREEN_TEA_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "GREEN_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_014",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 29622,
+   "completion_tokens": 5194,
+   "cost_usd": 0.001749675,
+   "parsed": {
+    "reasoning": [
+     "Three cups of milk tea with sugar are the current habit, with the agreed gradual sugar reduction applied as no sugar in the chart.",
+     "Plain milk is not recalled and the goal is weight loss, so no milk row is added.",
+     "The first tea goes with breakfast at 10:00 after the 09:30 gap, the second with evening_snack at 16:30, and the third is not given because no other host meal is available."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "no fixed time"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "no fixed time"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "no fixed time"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal is weight loss, so no milk row is added."
+    },
+    "placement_reasoning": [
+     "First tea is placed with breakfast at 10:00, which is after the 09:30 minimum and within the host meal.",
+     "Second tea is placed with evening_snack at 16:30, at least 2 hours after the first and before the 18:00 cutoff.",
+     "Third tea is not given because only two host meals are available and each meal takes at most one beverage."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_015",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3986,
+   "completion_tokens": 1055,
+   "cost_usd": 0.00074899,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks two cups of milk chai with sugar daily at no stated time, and the agreed change replaces one of them with lemon or ginger warm water, leaving one milk-and-sugar tea to keep.",
+     "No plain milk is drunk on its own in the recall, and the goal is weight loss with default mode, so no milk row is added.",
+     "The remaining milk-and-sugar tea goes with breakfast at 07:00, at least 30 minutes after the 06:00 wake time, while the replaced cup is not given."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not mentioned"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is taken on its own and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "The kept milk-and-sugar tea joins breakfast at 07:00, which is after the 30-minute waking cup gap and well before the 4-hour pre-sleep cut-off.",
+     "The second cup is replaced by lemon or ginger warm water under the agreed change, so it is not given as tea.",
+     "No plain milk is placed because none is drunk now and weight loss does not call for it."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_016",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 2,
+   "refusals": [
+    [
+     "tea_coffee rows must name each cup exactly once: tea, tea 2, tea 3, tea 4"
+    ]
+   ],
+   "latency_ms": 71561,
+   "completion_tokens": 17237,
+   "cost_usd": 0.0080518212,
+   "parsed": {
+    "reasoning": [
+     "Four cups of milk tea with sugar are the current habit, and one is to be replaced with unsweetened herbal tea or warm water.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is needed.",
+     "The three remaining teas attach to breakfast, mid_morning and evening_snack, while the replaced fourth cup is not given."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 4",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "Tea attaches to breakfast at 09:00, which is after the 30-minute waking gap.",
+     "Tea 2 attaches to mid_morning at 11:00, two hours after the first cup.",
+     "Tea 3 attaches to evening_snack at 16:00, before the 4-hour pre-sleep cutoff.",
+     "Tea 4 is the cup replaced by unsweetened herbal tea or warm water, so it is not given as tea or coffee.",
+     "No plain milk is placed because none is recalled and weight loss does not require it."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 4",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_017",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 3,
+   "refusals": [
+    [
+     "tea_coffee rows must name each cup exactly once: tea, tea 2, tea 3, tea 4, tea 5"
+    ],
+    [
+     "tea_coffee rows must name each cup exactly once: tea, tea 2, tea 3, tea 4, tea 5"
+    ]
+   ],
+   "latency_ms": 163642,
+   "completion_tokens": 38489,
+   "cost_usd": 0.0114503028,
+   "parsed": {
+    "reasoning": [
+     "Five cups of milk tea are current, three with sugar and two without; the stronger sugar-reduction change was refused.",
+     "No plain milk on its own is needed; milk is only sometimes taken with dinner and the goal is weight loss.",
+     "Tea goes with breakfast, tea 2 with mid_morning, tea 4 with afternoon_snack; tea 3 and tea 5 are not given."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "tea 4",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not mentioned"
+     },
+     {
+      "cup": "tea 5",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not mentioned"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk on its own is reported; milk is only sometimes taken with dinner, and the goal is weight loss."
+    },
+    "placement_reasoning": [
+     "Tea joins breakfast at 09:30, the first allowed meal after the 30-minute waking gap.",
+     "Tea 2 joins mid_morning at 12:45, at least 2 hours after the first cup.",
+     "Tea 3 is not given because the chart limit is 3 cups and it is a sugary tea.",
+     "Tea 4 joins afternoon_snack at 18:45, before the 21:00 tea cutoff.",
+     "Tea 5 is not given because the chart limit is 3 cups and it is an unsweetened tea."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 4",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_5"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 5",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_6",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate drops one sugary tea cup compared to the golden, reducing total cups to 3 but only one cup without sugar instead of two; does not keep sugar in exactly one cup as agreed.",
+   "judge_cost_usd": 0.000486
+  },
+  {
+   "case_id": "case_018",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 15990,
+   "completion_tokens": 7479,
+   "cost_usd": 0.0068384,
+   "parsed": {
+    "reasoning": [
+     "Four cups of milk tea with sugar are the current habit, with sugar to be halved but not removed.",
+     "No plain milk is reported, and weight loss with default mode does not require added milk.",
+     "The 06:00 tea goes with breakfast, the 08:30 tea with mid_morning, and the evening tea with evening_snack; afternoon tea is not given due to the 3-cup limit."
+    ],
+    "current_cups": [
+     {
+      "cup": "06:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "06:00"
+     },
+     {
+      "cup": "08:30 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "08:30"
+     },
+     {
+      "cup": "afternoon tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "afternoon"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported, and weight loss with default mode does not require added milk."
+    },
+    "placement_reasoning": [
+     "The 06:00 on-waking tea moves to breakfast (meal_2) as the first host meal after the 30-minute waking gap.",
+     "The 08:30 tea moves to mid_morning (meal_3), keeping at least 2 hours after the first cup.",
+     "The evening tea joins evening_snack (meal_5); afternoon tea is not given because the 3-cup limit is reached."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "06:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "08:30 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "afternoon tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate uses tea with sugar despite agreed halving sugar in every cup; this ignores the agreed change.",
+   "judge_cost_usd": 0.0004472
+  },
+  {
+   "case_id": "case_019",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 18115,
+   "completion_tokens": 4699,
+   "cost_usd": 0.001274065,
+   "parsed": {
+    "beverages": [
+     {
+      "attach_to": "meal_2",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "08:00 tea",
+      "kind": "tea_coffee"
+     },
+     {
+      "attach_to": "meal_3",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "tea",
+      "kind": "tea_coffee"
+     },
+     {
+      "attach_to": "meal_5",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "tea 2",
+      "kind": "tea_coffee"
+     }
+    ],
+    "current_cups": [
+     {
+      "cup": "08:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "08:00"
+     },
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "untimed"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "untimed"
+     }
+    ],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "No plain milk is drunk now, and there is no bedtime or late-night snack meal for muscle-building milk."
+    },
+    "placement_reasoning": [
+     "The 08:00 tea joins breakfast at 08:00, after the 30-minute waking gap.",
+     "The untimed tea joins mid_morning at 10:30, and tea 2 joins evening_snack at 16:30, keeping cups at least 2 hours apart and before the 4-hour pre-sleep window.",
+     "No milk is attached because neither bedtime nor late_night_snack exists."
+    ],
+    "reasoning": [
+     "The patient drinks three cups of milk tea with a little sugar, one at 08:00 with breakfast and two untimed.",
+     "No plain milk is drunk now, and muscle-building milk cannot be attached because there is no bedtime or late-night snack meal.",
+     "The 08:00 tea goes with breakfast, the two untimed teas go with mid_morning and evening_snack, and no milk row is added."
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_020",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3809,
+   "completion_tokens": 980,
+   "cost_usd": 0.0003686988,
+   "parsed": {
+    "reasoning": [
+     "Three cups of plain black tea with cinnamon and clove, no milk and no sugar, one with breakfast and two untimed; agreed changes keep them plain.",
+     "No plain milk: the patient is milk-averse and the goal is weight loss, so no milk row is planned.",
+     "Breakfast black tea joins breakfast at 10:00 (30 minutes after the 09:30 wake time), the second cup joins evening_snack at 17:30, and the third cup is not given because no host meal remains and cups must be 2 hours apart."
+    ],
+    "current_cups": [
+     {
+      "cup": "breakfast black tea",
+      "drink": "black tea, no milk, no sugar",
+      "usual_time": "10:00"
+     },
+     {
+      "cup": "black tea",
+      "drink": "black tea, no milk, no sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "black tea 2",
+      "drink": "black tea, no milk, no sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient avoids milk and the goal is weight loss, so no plain milk is planned."
+    },
+    "placement_reasoning": [
+     "Breakfast black tea joins meal_2 at 10:00, the first host meal after the 30-minute waking cup gap.",
+     "The second black tea joins meal_4 evening_snack at 17:30, over 2 hours after the morning cup and well before the 4-hour pre-sleep cutoff.",
+     "The third black tea is not given because both host meals already carry a beverage and cups must stay 2 hours apart."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "breakfast black tea",
+      "code": "BLACK_TEA_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "black tea",
+      "code": "BLACK_TEA_NO_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "black tea 2",
+      "code": "BLACK_TEA_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_TEA_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "BLACK_TEA_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_TEA_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "BLACK_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_021",
+   "split": "failing_in_prod",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 17803,
+   "completion_tokens": 2848,
+   "cost_usd": 0.000835388,
+   "parsed": {
+    "reasoning": [
+     "One cup of milk chai with sugar at 07:30 is the current tea habit, with no agreed changes.",
+     "The patient drinks plain milk at home now, so milk is given as toned milk because the call does not specify the type.",
+     "The plain milk joins breakfast at 06:30, and the 07:30 tea joins mid_morning at 09:00."
+    ],
+    "current_cups": [
+     {
+      "cup": "07:30 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "07:30"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "The patient drinks plain milk at home now; the call does not specify toned or cow milk, so toned milk is used."
+    },
+    "placement_reasoning": [
+     "The plain milk at home before leaving is nearest to breakfast, so it attaches to meal_2.",
+     "The 07:30 tea is after breakfast and before mid_morning, so it attaches to meal_3, the first host meal after the cup and after the 30-minute wake gap."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "07:30 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TONED_MILK"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_022",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 15256,
+   "completion_tokens": 3129,
+   "cost_usd": 0.0010451,
+   "parsed": {
+    "reasoning": [
+     "One 09:00 milk tea without sugar with breakfast remains; the 17:30 tea is skipped and cinnamon replaces added sugar.",
+     "No plain milk row is needed because she does not drink milk on its own now and the goal is weight loss, not weight gain or muscle building.",
+     "The 09:00 tea attaches to breakfast at meal_2, with food and after the waking cup gap."
+    ],
+    "current_cups": [
+     {
+      "cup": "09:00 tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "09:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk now; the warm milk is only an optional hunger substitute and no bedtime or late-night snack slot is planned."
+    },
+    "placement_reasoning": [
+     "The 09:00 tea joins breakfast at meal_2, with food and after the 30-minute waking gap."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "09:00 tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_023",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 17081,
+   "completion_tokens": 4444,
+   "cost_usd": 0.00235334,
+   "parsed": {
+    "reasoning": [
+     "One morning cup of milk tea with sugar at 05:00; the agreed change replaces it with unsweetened plain tea.",
+     "The patient drinks plain milk daily at 18:00, so the chart includes toned milk.",
+     "The tea goes with breakfast and the milk with evening_snack."
+    ],
+    "current_cups": [
+     {
+      "cup": "05:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "05:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "The patient drinks plain milk daily at 18:00 and no milk type is specified, so toned milk is used."
+    },
+    "placement_reasoning": [
+     "The 05:00 tea joins breakfast (meal_2) as plain tea without sugar, after the 30-minute waking gap.",
+     "The daily 18:00 milk joins evening_snack (meal_5) as toned milk.",
+     "No other beverages are given, and no meal has more than one beverage."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "05:00 tea",
+      "code": "TEA_PLAIN_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "GREEN_TEA_NO_SUGAR"
+    ],
+    [
+     "meal_2",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate places milk at meal_5 instead of meal_2 as in the golden, which is a clinically worse timing since milk is better with breakfast; also the tea is moved from meal_2 to meal_2 but with a different code, which is acceptable, but the milk timing is not.",
+   "judge_cost_usd": 0.0004292
+  },
+  {
+   "case_id": "case_024",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 12864,
+   "completion_tokens": 1675,
+   "cost_usd": 0.000507428,
+   "parsed": {
+    "reasoning": [
+     "One cup of milk tea with sugar daily, with an agreed change to reduce sugar, so the chart uses milk tea without sugar.",
+     "No plain milk is recalled and the patient is not in weight gain or muscle building mode, so no milk row is needed.",
+     "The single tea joins breakfast at 08:30, the first host meal after the 30-minute waking gap."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not mentioned"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and the patient is not in weight gain or muscle building mode."
+    },
+    "placement_reasoning": [
+     "The tea has no stated time, so it is placed with breakfast at 08:30, the earliest allowed host meal after the 30-minute waking gap.",
+     "No plain milk is given, so there is no milk placement."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "Candidate respects the agreed change to reduce sugar in tea, keeps the single cup at breakfast as in the golden, and does not exceed the cup limit or violate timing rules.",
+   "judge_cost_usd": 0.000388
+  },
+  {
+   "case_id": "case_025",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3207,
+   "completion_tokens": 816,
+   "cost_usd": 0.0003114888,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, so there are no current cups.",
+     "No plain milk is recalled and the goal is body recomposition with default mode, so no milk is given.",
+     "With no cups or milk, no beverages are attached to meals."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and no weight-gain or muscle-building mode requires it."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups need placement.",
+     "No plain milk is given, so no milk row is placed.",
+     "No beverages are attached to any meal."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_026",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 12360,
+   "completion_tokens": 2603,
+   "cost_usd": 0.001376574,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar, one on waking and one in the evening, with no agreed changes.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is needed.",
+     "Waking tea goes with breakfast after the 30-minute waking gap, and evening tea goes with evening_snack."
+    ],
+    "current_cups": [
+     {
+      "cup": "waking tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "on waking"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "Waking tea is at least 30 minutes after the 06:00 wake time, so it attaches to the first host meal, breakfast meal_2 at 10:00.",
+     "Evening tea attaches to evening_snack meal_5 at 17:45, which is before the 4-hour pre-sleep cutoff and more than 2 hours after the morning cup.",
+     "No plain milk is given, so there is no milk placement."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "waking tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_027",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 25305,
+   "completion_tokens": 3171,
+   "cost_usd": 0.002035554,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk chai with sugar are the current habit, with the agreed change to half sugar and no refusal.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is needed.",
+     "The 06:00 tea goes with breakfast and the evening tea goes with evening_snack, both within the 2-cup limit and snack rule."
+    ],
+    "current_cups": [
+     {
+      "cup": "06:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "06:00"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "The 06:00 tea is 90 minutes after waking and attaches to breakfast (meal_2), with food.",
+     "The evening tea is placed at the 16:00 evening_snack (meal_5), at least 2 hours after the morning cup and 6 hours before sleep.",
+     "No plain milk is given, so there is no milk row."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "06:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_028",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 9246,
+   "completion_tokens": 1210,
+   "cost_usd": 0.000371948,
+   "parsed": {
+    "reasoning": [
+     "One cup of milk tea with sugar at 08:00 with breakfast; agreed changes none.",
+     "No plain milk is recalled, and the weight-loss default mode does not require a milk row.",
+     "The 08:00 tea joins breakfast at meal_2, after the 30-minute waking gap and well before the sleep cutoff."
+    ],
+    "current_cups": [
+     {
+      "cup": "08:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "08:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and weight-loss default mode does not require a milk row."
+    },
+    "placement_reasoning": [
+     "The 08:00 tea attaches to meal_2 breakfast, matching its usual time and the 30-minute post-wake rule."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "08:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_029",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 11310,
+   "completion_tokens": 3714,
+   "cost_usd": 0.0011818788,
+   "parsed": {
+    "reasoning": [
+     "Three cups of milk tea without sugar are the current habit, with no times stated and the agreed change keeping tea without sugar.",
+     "No plain milk is recalled and the goal is weight loss rather than weight gain or muscle building, so no milk row is needed.",
+     "Place the three teas at breakfast, mid_morning, and evening_snack so they are at least two hours apart and before the 21:00 cutoff."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and the goal is weight loss rather than weight gain or muscle building."
+    },
+    "placement_reasoning": [
+     "Tea joins breakfast at 10:00, at least 30 minutes after the 09:00 wake time.",
+     "Tea 2 joins mid_morning at 12:15, more than 2 hours after the first cup.",
+     "Tea 3 joins evening_snack at 17:30, more than 2 hours after the second cup and before the 21:00 cutoff."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_PLAIN_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_PLAIN_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_PLAIN_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "Candidate matches the golden in timing and number of cups, respects no sugar and milk allowed, and uses clinically equivalent beverage code for tea with milk and no sugar.",
+   "judge_cost_usd": 0.00042
+  },
+  {
+   "case_id": "case_030",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3848,
+   "completion_tokens": 527,
+   "cost_usd": 0.000397678,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and the agreed changes to tea or coffee are none.",
+     "No plain milk is drunk on its own, and the goal is weight loss rather than weight gain or muscle building, so no milk is added.",
+     "There are no tea or coffee cups or milk to place, so no beverages are attached."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient does not drink plain milk on its own, and the goal is weight loss rather than weight gain or muscle building."
+    },
+    "placement_reasoning": [],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [
+    [
+     "meal_5",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "pass",
+   "reason": "The patient does not drink tea or coffee and the candidate correctly includes no beverages, which respects the patient's habits and agreed changes.",
+   "judge_cost_usd": 0.0003648
+  },
+  {
+   "case_id": "case_031",
+   "split": "regression",
+   "status": "failed",
+   "attempts": 3,
+   "refusals": [
+    [
+     "tea_coffee rows must name each cup exactly once: none"
+    ],
+    [
+     "tea_coffee rows must name each cup exactly once: none"
+    ],
+    [
+     "tea_coffee rows must name each cup exactly once: none"
+    ]
+   ],
+   "latency_ms": 190215,
+   "completion_tokens": 28460,
+   "cost_usd": 0.0085554485,
+   "parsed": null,
+   "placed_beverages": [],
+   "error": "tea_coffee rows must name each cup exactly once: none",
+   "golden": [],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "no valid output"
+  },
+  {
+   "case_id": "case_032",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 40406,
+   "completion_tokens": 7676,
+   "cost_usd": 0.0020777025,
+   "parsed": {
+    "beverages": [
+     {
+      "attach_to": "meal_2",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "tea",
+      "kind": "tea_coffee"
+     },
+     {
+      "attach_to": "meal_4",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "tea 2",
+      "kind": "tea_coffee"
+     },
+     {
+      "attach_to": "not_given",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "tea 3",
+      "kind": "tea_coffee"
+     }
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "No plain milk is reported, and the goal is maintenance with default mode."
+    },
+    "placement_reasoning": [
+     "The first cup joins breakfast at 09:00, which is after the 30-minute waking gap.",
+     "The second cup joins evening_snack at 18:00, well before the 4-hour pre-sleep cutoff.",
+     "The third cup is not given because only two host meals are available and a meal takes at most one beverage."
+    ],
+    "reasoning": [
+     "The patient drinks three cups of milk tea with sugar through the day, with no fixed time.",
+     "No plain milk is reported, and the goal is maintenance with default mode, so no milk row is added.",
+     "Two cups are placed at breakfast and evening_snack, while the third is not given because only two host meals are available."
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_033",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 6060,
+   "completion_tokens": 1797,
+   "cost_usd": 0.0013613754,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar are the current habit, one on waking and one in the evening, with no agreed changes.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is added.",
+     "Waking tea joins breakfast at 08:00 after the 30-minute waking gap, and evening tea joins evening_snack at 16:30 before the 4-hour pre-sleep cutoff."
+    ],
+    "current_cups": [
+     {
+      "cup": "waking tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "on waking, no time said"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening, no time said"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and the weight-loss goal does not require a milk row."
+    },
+    "placement_reasoning": [
+     "Waking tea is the first cup and attaches to breakfast, the first host meal after 05:30.",
+     "Evening tea attaches to evening_snack at 16:30, which is 4.5 hours before sleep and at least 2 hours after the morning cup.",
+     "No plain milk row is placed because the patient does not drink plain milk and is not in a weight-gain or muscle-building mode."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "waking tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_034",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 49431,
+   "completion_tokens": 9303,
+   "cost_usd": 0.00471048,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk chai with sugar; the agreed change replaces the unspecified second chai with warm lemon water, leaving the 09:00 breakfast tea.",
+     "No plain milk is recalled and the goal is weight loss with default mode, so no milk is given.",
+     "The 09:00 tea attaches to breakfast; the replaced chai is not given."
+    ],
+    "current_cups": [
+     {
+      "cup": "09:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "09:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal is weight loss with default mode."
+    },
+    "placement_reasoning": [
+     "The 09:00 tea joins breakfast at 09:00, after the waking cup gap and well before sleep.",
+     "The unspecified chai is replaced by warm lemon water, so it is not given."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "09:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_035",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 2597,
+   "completion_tokens": 509,
+   "cost_usd": 0.000284988,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee at all, and there are no agreed changes to tea or coffee, so there are no cups to keep.",
+     "The recall mentions no plain milk drunk on its own, the goal is maintenance with default client mode, and no bedtime or late-night meal exists, so no milk is added.",
+     "With no cups and no milk, no beverage is attached to breakfast or evening_snack."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient drinks no plain milk on its own, is on a maintenance goal with default client mode, and has no bedtime meal, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "No tea, coffee or milk is given, so nothing is placed on meal_2 or meal_4."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_036",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3170,
+   "completion_tokens": 662,
+   "cost_usd": 0.0002612388,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and no agreed tea or coffee changes apply.",
+     "No plain milk is recalled and the goal is weight loss in default mode, so no milk is added.",
+     "There are no cups or milk to place, so no beverages are attached to host meals."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and no weight-gain or muscle-building indication requires it."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups or plain milk are given, so there is nothing to place."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_037",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 15830,
+   "completion_tokens": 3122,
+   "cost_usd": 0.00084869,
+   "parsed": {
+    "beverages": [
+     {
+      "attach_to": "meal_3",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "09:00 tea",
+      "kind": "tea_coffee"
+     },
+     {
+      "attach_to": "meal_5",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "19:00 tea",
+      "kind": "tea_coffee"
+     }
+    ],
+    "current_cups": [
+     {
+      "cup": "09:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "09:00"
+     },
+     {
+      "cup": "19:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "19:00"
+     }
+    ],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "No plain milk is recalled or agreed, and weight loss does not require added milk."
+    },
+    "placement_reasoning": [
+     "09:00 tea attaches to meal_3 mid_morning at 09:00, which is 2 hours after the 07:00 breakfast and after the 60-minute thyroid gap.",
+     "19:00 tea attaches to meal_5 evening_snack at 19:00, which is more than 4 hours before the 01:30 sleep and 10 hours after the first cup."
+    ],
+    "reasoning": [
+     "Two cups of milk tea with sugar, morning and evening; the agreed change is to have tea 1-2 hours after breakfast with fewer biscuits or namkeen.",
+     "No plain milk is recalled or agreed, and the goal is weight loss, so no milk row is added.",
+     "09:00 tea moves to mid_morning at 09:00 after breakfast, and 19:00 tea stays with evening_snack at 19:00."
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_038",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 4176,
+   "completion_tokens": 886,
+   "cost_usd": 0.0007167496,
+   "parsed": {
+    "reasoning": [
+     "One black coffee without milk or sugar on waking at 07:00; no agreed tea or coffee changes.",
+     "No plain milk is recalled and the maintain/default plan does not require a milk row, so no milk is given.",
+     "The black coffee moves to breakfast at 09:15, the first host meal after the 30-minute waking gap."
+    ],
+    "current_cups": [
+     {
+      "cup": "07:00 black coffee",
+      "drink": "black coffee, no sugar",
+      "usual_time": "07:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the maintain/default plan does not require milk."
+    },
+    "placement_reasoning": [
+     "The 07:00 black coffee joins breakfast at 09:15, the first host meal after the 30-minute waking gap."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "07:00 black coffee",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_COFFEE_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_039",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 42349,
+   "completion_tokens": 8650,
+   "cost_usd": 0.002341275,
+   "parsed": {
+    "beverages": [
+     {
+      "attach_to": "meal_3",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "tea",
+      "kind": "tea_coffee"
+     },
+     {
+      "attach_to": "meal_5",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "tea 2",
+      "kind": "tea_coffee"
+     },
+     {
+      "attach_to": "not_given",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "tea 3",
+      "kind": "tea_coffee"
+     }
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "No plain milk is recalled and the goal is weight loss, so no milk is given."
+    },
+    "placement_reasoning": [
+     "Tea joins mid_morning at 10:30, after the 30-minute waking gap and with a snack.",
+     "Tea 2 joins evening_snack at 17:30, more than 4 hours before sleep.",
+     "Tea 3 is not given because one daily sugary tea is replaced by ginger-lemon water and the chart allows at most two cups."
+    ],
+    "reasoning": [
+     "Three cups of milk tea with sugar are reported, but one is replaced by ginger-lemon water and the chart limit is two cups.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is added.",
+     "The two remaining teas go with mid_morning and evening_snack, and the replaced cup is not given."
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "The candidate places a cup of tea at meal_3 (10:30) instead of meal_2 (08:30) as in the golden; meal_2 is breakfast time and better for tea with milk and sugar, while meal_3 is mid-morning and may be less appropriate, especially given the acidity and GERD constraints.",
+   "judge_cost_usd": 0.0005668
+  },
+  {
+   "case_id": "case_040",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3542,
+   "completion_tokens": 611,
+   "cost_usd": 0.000211574,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and there are no agreed changes to tea or coffee.",
+     "No plain milk is recalled, and the goal is weight loss rather than weight gain or muscle building, so no milk is needed.",
+     "There are no tea or coffee cups or milk to place, so no beverages are attached."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and the patient is not in a weight-gain or muscle-building mode."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups or milk are given, so no beverage placement is needed."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_041",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 6918,
+   "completion_tokens": 1908,
+   "cost_usd": 0.0006133488,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and the agreed change is to stop tea completely.",
+     "No plain milk is drunk on its own, and the goal is maintenance, so no milk row is needed.",
+     "No tea, coffee or milk beverages are placed."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk on its own and the goal is maintenance."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups are given, so none are placed.",
+     "No plain milk is required, so no milk row is placed."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "pass",
+   "reason": "The candidate correctly omits tea and coffee as the patient agreed to stop tea completely, and does not add any beverages beyond the golden reference's milk at breakfast, respecting the patient's preferences and timing rules.",
+   "judge_cost_usd": 0.0003916
+  },
+  {
+   "case_id": "case_042",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 14526,
+   "completion_tokens": 3416,
+   "cost_usd": 0.001482472,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar are kept, one on waking and one mid-morning, matching the agreed reduction to two cups.",
+     "Plain milk is given because the patient drinks milk before sleeping now and is not vegan, and toned milk is used because the call does not specify cow or toned.",
+     "The waking tea goes to breakfast after the 30-minute gap, the mid-morning tea goes to mid_morning two hours later, and the milk goes to bedtime."
+    ],
+    "current_cups": [
+     {
+      "cup": "09:30 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "09:30"
+     },
+     {
+      "cup": "mid-morning tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "mid-morning"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "The patient drinks plain milk before sleeping now and is not vegan; toned milk is used because the call does not specify cow or toned."
+    },
+    "placement_reasoning": [
+     "The 09:30 waking tea joins breakfast at 10:00, after the required 30-minute waking cup gap.",
+     "The mid-morning tea joins mid_morning at 12:00, exactly two hours after the first cup.",
+     "The bedtime milk joins the bedtime meal at 22:30."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "09:30 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "mid-morning tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_7"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_7"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_7",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_043",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 9214,
+   "completion_tokens": 5775,
+   "cost_usd": 0.005219626,
+   "parsed": {
+    "reasoning": [
+     "The patient has two milk chai with sugar daily, one at 07:00 and one in the evening; the agreed change replaces one with plain tea and removes all sugar, leaving a 07:00 milk tea without sugar and an evening plain tea without sugar.",
+     "No plain milk is drunk on its own and the goal is maintenance with default mode, so no milk row is needed.",
+     "The 07:00 tea attaches to breakfast meal_2 and the evening plain tea attaches to evening_snack meal_5, both within the allowed gaps."
+    ],
+    "current_cups": [
+     {
+      "cup": "07:00 tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "07:00"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "plain tea, no sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk on its own, and the goal is maintenance with default mode, so no milk is needed."
+    },
+    "placement_reasoning": [
+     "The 07:00 milk tea joins breakfast meal_2, 30 minutes after waking.",
+     "The evening plain tea joins evening_snack meal_5, well before the 4-hour pre-sleep cutoff.",
+     "No plain milk is placed because the patient does not drink it on its own and no weight-gain rule applies."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "07:00 tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_PLAIN_NO_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_PLAIN_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate reverses the agreed replacement: the morning tea should be plain without sugar, and the evening tea should be milk tea without sugar, as in the golden reference.",
+   "judge_cost_usd": 0.0004424
+  },
+  {
+   "case_id": "case_044",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 21463,
+   "completion_tokens": 6625,
+   "cost_usd": 0.00206902,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks one black coffee without sugar in the morning and one green tea without sugar in the evening, with no agreed changes.",
+     "No plain milk is reported and the goal is weight loss, so no milk row is needed.",
+     "The waking black coffee joins breakfast at 10:00 after the 60-minute thyroid gap, and the evening green tea joins evening_snack at 17:00."
+    ],
+    "current_cups": [
+     {
+      "cup": "waking black coffee",
+      "drink": "black coffee, no sugar",
+      "usual_time": "on waking"
+     },
+     {
+      "cup": "evening green tea",
+      "drink": "green tea, no sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the goal is weight loss, so no milk is needed."
+    },
+    "placement_reasoning": [
+     "The waking black coffee is placed with breakfast at 10:00, the first host meal after the 60-minute thyroid gap.",
+     "The evening green tea is placed with evening_snack at 17:00, well before the 4-hour pre-sleep cutoff.",
+     "No milk is placed because no plain milk is reported and the goal is weight loss."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "waking black coffee",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening green tea",
+      "code": "GREEN_TEA_NO_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "GREEN_TEA_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_COFFEE_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "GREEN_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_045",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 36885,
+   "completion_tokens": 8760,
+   "cost_usd": 0.002663624,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks one after-dinner coffee with milk and sugar daily, and the agreed change is to adjust its time and sugar while keeping one coffee a day.",
+     "No plain milk is given because the patient does not drink milk on its own and the goal is weight loss in default mode.",
+     "The coffee is moved to evening_snack as the nearest allowed host meal before the 4-hour pre-sleep cutoff, with sugar removed."
+    ],
+    "current_cups": [
+     {
+      "cup": "after-dinner coffee",
+      "drink": "coffee with milk, with sugar",
+      "usual_time": "after dinner"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk on its own, and the goal is weight loss with default mode."
+    },
+    "placement_reasoning": [
+     "The after-dinner coffee joins evening_snack (meal_4) as the nearest allowed host meal before the 4-hour pre-sleep cutoff, with no sugar."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "after-dinner coffee",
+      "code": "COFFEE_MILK_NO_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "COFFEE_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_4",
+     "COFFEE_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_046",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3517,
+   "completion_tokens": 700,
+   "cost_usd": 0.000422296,
+   "parsed": {
+    "reasoning": [
+     "No tea or coffee is drunk now, and no changes to tea or coffee were agreed.",
+     "No plain milk is recalled, and maintain mode with default client mode does not require added milk.",
+     "No beverages are placed because there are no tea or coffee cups and no milk row."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal does not require added milk."
+    },
+    "placement_reasoning": [
+     "No beverage placement is needed because no tea or coffee or milk is given."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_047",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 17316,
+   "completion_tokens": 6464,
+   "cost_usd": 0.0020013888,
+   "parsed": {
+    "reasoning": [
+     "Two cups of black tea with sugar are the current habit, one at 10:00 with breakfast and one with no stated time; agreed changes are none.",
+     "No plain milk is recalled, the goal is maintain, and client mode is default, so no milk is given.",
+     "The 10:00 black tea joins breakfast at meal_2 after the 30-minute waking gap, and the untimed black tea joins evening_snack at meal_4, keeping the cups at least 2 hours apart."
+    ],
+    "current_cups": [
+     {
+      "cup": "10:00 black tea",
+      "drink": "black tea, with sugar",
+      "usual_time": "10:00"
+     },
+     {
+      "cup": "black tea",
+      "drink": "black tea, with sugar",
+      "usual_time": "not_mentioned"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal is maintain with default mode, so no milk is given."
+    },
+    "placement_reasoning": [
+     "10:00 black tea attaches to meal_2 breakfast at 09:30, the first host meal after the 30-minute waking gap.",
+     "The untimed black tea attaches to meal_4 evening_snack at 16:30, the remaining host meal, keeping the two cups more than 2 hours apart.",
+     "No milk row is added because plain milk is not part of the current routine and no weight-gain or muscle-building indication applies."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "10:00 black tea",
+      "code": "BLACK_TEA_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "black tea",
+      "code": "BLACK_TEA_NO_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_TEA_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "BLACK_TEA_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_PLAIN_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_PLAIN_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "Candidate respects the agreed tea habit of 2 cups, timing, and does not add or drop beverages; sugar removal is a clinically equivalent change.",
+   "judge_cost_usd": 0.0003744
+  },
+  {
+   "case_id": "case_048",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3050,
+   "completion_tokens": 532,
+   "cost_usd": 0.0002238588,
+   "parsed": {
+    "reasoning": [
+     "The table records no tea or coffee habit and no agreed changes, so there are no current cups to carry over.",
+     "No plain milk is drunk on its own in the recall, the goal is weight loss and client mode is default, so no milk row is needed.",
+     "With no cups and no milk, no beverage is attached to any host meal."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient drinks no plain milk on its own, the goal is weight loss and client mode is default, so no milk is planned."
+    },
+    "placement_reasoning": [
+     "There are no tea or coffee cups to place.",
+     "No plain milk is required, so no milk row is placed.",
+     "No beverage is attached to breakfast, mid_morning or evening_snack."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_049",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 11979,
+   "completion_tokens": 2867,
+   "cost_usd": 0.000893074,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar, one on waking at 07:00 and one in the evening; agreed changes none.",
+     "No plain milk is recalled or required, and the goal is weight loss with default mode, so no milk row is added.",
+     "The 07:00 tea joins breakfast at 10:00 after the 30-minute waking gap, and the evening tea joins evening_snack at 17:00."
+    ],
+    "current_cups": [
+     {
+      "cup": "07:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "07:00"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and the weight-loss default mode does not require a milk row."
+    },
+    "placement_reasoning": [
+     "07:00 tea is the waking cup, so it attaches to the first allowed host meal after 07:30, breakfast at 10:00.",
+     "Evening tea attaches to evening_snack at 17:00, which is before the 20:00 cutoff and at least 2 hours after the morning cup.",
+     "No plain milk is placed because none is recalled and no weight-gain or muscle-building milk rule applies."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "07:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_050",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3148,
+   "completion_tokens": 426,
+   "cost_usd": 0.000178113,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and no changes to tea or coffee were agreed.",
+     "No plain milk is drunk now, the goal is maintenance with default client mode, and no milk was added in the agreed changes.",
+     "There are no tea or coffee cups and no plain milk to place."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient does not drink plain milk now, and neither weight gain nor muscle building requires adding it."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups need placement.",
+     "No plain milk is given, so no milk placement is needed."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_051",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 5871,
+   "completion_tokens": 1347,
+   "cost_usd": 0.000368695,
+   "parsed": {
+    "beverages": [
+     {
+      "attach_to": "meal_2",
+      "code": "TEA_MILK_NO_SUGAR",
+      "cup": "07:00 tea",
+      "kind": "tea_coffee"
+     }
+    ],
+    "current_cups": [
+     {
+      "cup": "07:00 tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "07:00"
+     }
+    ],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "No plain milk is reported in the recall, and the goal is weight loss with default mode, so no plain milk is added."
+    },
+    "placement_reasoning": [
+     "The 07:00 tea joins breakfast at meal_2, matching its usual time and the 30-minute post-wake rule."
+    ],
+    "reasoning": [
+     "One cup of milk tea without sugar is drunk with breakfast at 07:00, and there are no agreed changes.",
+     "No plain milk is drunk on its own, and the goal is weight loss rather than weight gain or muscle building, so no milk row is needed.",
+     "The 07:00 tea attaches to breakfast at meal_2, which is after the 30-minute waking cup gap and far from sleep."
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_052",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 10524,
+   "completion_tokens": 2473,
+   "cost_usd": 0.000792588,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar now, on waking and in the evening; the agreed gradual sugar reduction is charted as milk tea without added sugar.",
+     "No plain milk is reported and the goal is weight loss with default mode, so no plain milk is added.",
+     "The 10:00 tea joins breakfast at meal_2 after the 30-minute waking gap, and the evening tea joins evening_snack at meal_4, well before the 4-hour pre-sleep cutoff."
+    ],
+    "current_cups": [
+     {
+      "cup": "10:00 tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "10:00"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and weight loss does not require added milk."
+    },
+    "placement_reasoning": [
+     "The 10:00 waking tea joins the first host meal after the 30-minute waking gap, breakfast at meal_2.",
+     "The evening tea joins evening_snack at meal_4, 7 hours before sleep and more than 2 hours after the morning cup.",
+     "No plain milk row is needed."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "10:00 tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_053",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 5514,
+   "completion_tokens": 1226,
+   "cost_usd": 0.000428388,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar, one on waking and one in the evening with sprouts; agreed changes none.",
+     "No plain milk is drunk now and the goal is weight loss with default mode, so no milk is added.",
+     "Waking tea joins breakfast at 07:00 after the 30-minute waking gap, and evening tea joins evening_snack at 18:00, four hours before sleep."
+    ],
+    "current_cups": [
+     {
+      "cup": "waking tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "on waking"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the goal is weight loss, so no milk is added."
+    },
+    "placement_reasoning": [
+     "Waking tea joins breakfast at 07:00, the first host meal after the 30-minute waking cup gap.",
+     "Evening tea joins evening_snack at 18:00, four hours before sleep."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "waking tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_054",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 4956,
+   "completion_tokens": 802,
+   "cost_usd": 0.0007414212,
+   "parsed": {
+    "beverages": [],
+    "current_cups": [],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "No plain milk is recalled, and the weight-loss goal does not require adding milk."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups are given.",
+     "No plain milk is given.",
+     "No beverages are attached to meals."
+    ],
+    "reasoning": [
+     "The patient does not drink tea or coffee now, and no tea or coffee changes were agreed.",
+     "No plain milk is recalled and the goal is weight loss, so no milk is added.",
+     "With no cups or milk to place, no beverages are attached to meals."
+    ]
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_055",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3832,
+   "completion_tokens": 919,
+   "cost_usd": 0.000498748,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, so there are no current cups.",
+     "No plain milk is recalled, and weight-gain milk cannot be placed because there is no bedtime or late_night_snack meal slot.",
+     "No tea, coffee, or milk beverages are placed."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and neither bedtime nor late_night_snack exists for weight-gain milk."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups need placement.",
+     "No plain milk is placed because neither bedtime nor late_night_snack exists."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_056",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 96932,
+   "completion_tokens": 13032,
+   "cost_usd": 0.003967527,
+   "parsed": {
+    "reasoning": [
+     "Two cups milk tea with sugar, one on waking and one during the day; the plain/stevia swap was refused.",
+     "The patient drinks milk on waking, so the chart keeps one plain milk as toned milk since no type was specified.",
+     "The waking tea goes with breakfast, the daytime tea with evening_snack, and the morning milk with mid_morning."
+    ],
+    "current_cups": [
+     {
+      "cup": "05:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "05:00"
+     },
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "The patient drinks milk on waking; type not specified, so toned milk."
+    },
+    "placement_reasoning": [
+     "The 05:00 tea joins breakfast, the first host meal after the 30-minute waking gap.",
+     "The daytime tea joins evening_snack, 4 hours before sleep and over 2 hours after the first cup.",
+     "The morning milk joins mid_morning, the nearest free host meal after breakfast."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "05:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     },
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_3"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TONED_MILK"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_057",
+   "split": "regression",
+   "status": "done",
+   "attempts": 2,
+   "refusals": [
+    [
+     "tea_coffee rows must name each cup exactly once: 03:00 tea, afternoon tea, evening tea, mid-morning tea"
+    ]
+   ],
+   "latency_ms": 47601,
+   "completion_tokens": 16573,
+   "cost_usd": 0.01219558104,
+   "parsed": {
+    "reasoning": [
+     "The patient currently drinks four cups of milk tea with sugar, but the agreed change removes one sugar tea and replaces it with water, leaving three tea cups.",
+     "No plain milk is mentioned in the recall, and the goal is weight loss with default mode, so no milk row is added.",
+     "The 03:00 tea goes with breakfast, the mid-morning tea with mid_morning, the afternoon tea is not given, and the evening tea with evening_snack."
+    ],
+    "current_cups": [
+     {
+      "cup": "03:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "03:00"
+     },
+     {
+      "cup": "mid-morning tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "mid-morning"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is mentioned in the recall, and the goal is weight loss with default mode."
+    },
+    "placement_reasoning": [
+     "The 03:00 tea is the first cup after the 30-minute waking gap and attaches to breakfast (meal_2).",
+     "The mid-morning tea attaches to mid_morning (meal_3).",
+     "The afternoon tea is removed by the agreed change and is not given.",
+     "The evening tea attaches to evening_snack (meal_5), which is more than 4 hours before sleep."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "03:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "mid-morning tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "afternoon tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate keeps sugar in all tea cups, ignoring the agreed change to remove one sugar tea and replace it with plain or lemon water, and to reduce sugar gradually.",
+   "judge_cost_usd": 0.0004396
+  },
+  {
+   "case_id": "case_058",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 5119,
+   "completion_tokens": 939,
+   "cost_usd": 0.0003384592,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, so there are no cups to keep.",
+     "Muscle-building mode calls for plain milk, no bedtime meal is planned, and toned milk is the default.",
+     "The toned milk attaches to late_night_snack as the only eligible milk host."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "The patient is in muscle-building mode, is not milk-averse, and no bedtime meal is planned."
+    },
+    "placement_reasoning": [
+     "Toned milk joins late_night_snack because there is no bedtime meal."
+    ],
+    "beverages": [
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_7"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_7"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_7",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_059",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 16972,
+   "completion_tokens": 6306,
+   "cost_usd": 0.0019700088,
+   "parsed": {
+    "reasoning": [
+     "Six milk chais daily, first at 09:00 with sugar and the rest without sugar, with the agreed change keeping only the first two cups with sugar.",
+     "No plain milk is reported and the goal is weight loss, so no milk row is added.",
+     "The 09:00 tea, second tea, and tea 2 attach to breakfast, mid_morning, and evening_snack, while tea 3-5 are not given due the 3-cup limit."
+    ],
+    "current_cups": [
+     {
+      "cup": "09:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "09:00"
+     },
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 4",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 5",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "The 09:00 tea with sugar attaches to breakfast (meal_2), after the 30-minute waking gap.",
+     "The second tea with sugar attaches to mid_morning (meal_3) at 11:00, two hours after the first cup.",
+     "Tea 2 without sugar attaches to evening_snack (meal_5) at 17:00, well before the 4-hour pre-sleep cutoff.",
+     "Tea 3, tea 4, and tea 5 are not given because the chart allows at most three cups."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "09:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_5"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 4",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 5",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_060",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 28183,
+   "completion_tokens": 8406,
+   "cost_usd": 0.004255976,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks three cups of milk tea without sugar (two in the morning, one in the evening) and two black coffees without sugar, with no agreed changes.",
+     "No plain milk is reported in the recall, and the goal is weight loss with default mode, so no milk row is needed.",
+     "Morning tea joins breakfast, mid-morning tea joins mid_morning, evening tea joins evening_snack; both black coffees are not given because the 3-cup limit and one-beverage-per-meal rule leave no slot."
+    ],
+    "current_cups": [
+     {
+      "cup": "05:00 tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "05:00"
+     },
+     {
+      "cup": "mid-morning tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "mid-morning"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "evening"
+     },
+     {
+      "cup": "05:00 black coffee",
+      "drink": "black coffee, no sugar",
+      "usual_time": "05:00"
+     },
+     {
+      "cup": "evening black coffee",
+      "drink": "black coffee, no sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported in the recall, and the goal is weight loss with default mode, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "05:00 tea is an on-waking cup, so it moves to the first host meal after the 30-minute gap, breakfast (meal_2).",
+     "mid-morning tea stays near its usual time and joins mid_morning (meal_3).",
+     "evening tea joins evening_snack (meal_5), well before the 4-hour pre-sleep cutoff.",
+     "05:00 black coffee is not given because breakfast can host only one beverage and the 3-cup limit is already met by the teas.",
+     "evening black coffee is not given because evening_snack can host only one beverage and the 3-cup limit is already met by the teas."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "05:00 tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "mid-morning tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_5"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "05:00 black coffee",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening black coffee",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_061",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 36333,
+   "completion_tokens": 9608,
+   "cost_usd": 0.004872524,
+   "parsed": {
+    "reasoning": [
+     "Four cups of milk chai with little sugar are reported, one at 09:00 with breakfast and the others through the day; no agreed tea or coffee changes.",
+     "No plain milk is reported and the default maintain goal does not require it, so no milk row is given.",
+     "The 09:00 tea goes with mid_morning, two other teas go with breakfast and evening_snack, and the fourth tea is not given because the chart limit is three cups."
+    ],
+    "current_cups": [
+     {
+      "cup": "09:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "09:00"
+     },
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the default maintain goal does not require it."
+    },
+    "placement_reasoning": [
+     "The 09:00 tea attaches to meal_3 mid_morning at 09:00, matching its usual time.",
+     "The tea labeled tea attaches to meal_2 breakfast at 06:30, which is 30 minutes after waking and 2.5 hours before the 09:00 cup.",
+     "The tea labeled tea 2 attaches to meal_5 evening_snack at 17:00, which is 6.5 hours before sleep and 8 hours after the 09:00 cup.",
+     "The tea labeled tea 3 is not given because the chart limit is three cups, and no plain milk is placed because none is reported or required."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "09:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_062",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 9095,
+   "completion_tokens": 1145,
+   "cost_usd": 0.000401262,
+   "parsed": {
+    "reasoning": [
+     "One cup of milk tea without sugar is the current habit, taken mid-morning with no agreed changes.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is needed.",
+     "The mid-morning tea attaches to meal_3 at 11:00, after the 30-minute waking gap and well before the 4-hour pre-sleep cutoff."
+    ],
+    "current_cups": [
+     {
+      "cup": "mid-morning tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "mid-morning"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and weight loss does not require a milk addition."
+    },
+    "placement_reasoning": [
+     "The mid-morning tea is closest to the 11:00 mid_morning host meal, so it attaches to meal_3.",
+     "It is after 06:30 and before 18:30, so the waking-gap and pre-sleep timing rules are met."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "mid-morning tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_3"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_3"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_063",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3995,
+   "completion_tokens": 671,
+   "cost_usd": 0.0001858525,
+   "parsed": {
+    "beverages": [],
+    "current_cups": [],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "No plain milk is reported, and the patient is not in a weight-gain or muscle-building mode."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups need placement.",
+     "No plain milk needs placement."
+    ],
+    "reasoning": [
+     "The patient does not drink tea or coffee, so there are no current cups and no agreed changes.",
+     "No plain milk is reported and the goal is weight loss in default mode, so no milk is added.",
+     "With no cups or milk to place, no beverages are attached to meals."
+    ]
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_064",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3782,
+   "completion_tokens": 995,
+   "cost_usd": 0.0003569088,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks no tea or coffee, and there are no agreed changes to tea or coffee.",
+     "No plain milk is drunk now, the goal is maintenance, and client mode is default, so no milk row is needed.",
+     "With no cups and no milk, there are no beverages to place."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported now and the maintenance/default mode does not require added milk."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups and no plain milk are given, so no beverage is attached to a meal."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_065",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 39646,
+   "completion_tokens": 12547,
+   "cost_usd": 0.005606018,
+   "parsed": {
+    "reasoning": [
+     "Six cups of milk chai daily, two with sugar and four without; the agreed change replaces the two sugary cups with unsweetened tea.",
+     "No plain milk is drunk now and the goal is weight loss, so no milk row is needed.",
+     "The first cup joins breakfast at 10:00; the remaining cups are not given because the evening snack is within 4 hours of sleep and only one host meal is suitable."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 4",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 5",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 6",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk now and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "The morning cup `tea` is placed with meal_2 breakfast at 10:00, which is after the 30-minute waking gap and more than 4 hours before sleep.",
+     "The evening snack at 18:30 is within 4 hours of sleep, so no tea or coffee can attach there.",
+     "The remaining cups are marked not_given to respect the 4-hour rule and the 3-cup limit."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 4",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 5",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 6",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate drops one cup of TEA_MILK_NO_SUGAR compared to the golden, reducing the allowed 3 cups to 1, which is less than the agreed limit and does not respect the patient's habit of 4 cups without sugar.",
+   "judge_cost_usd": 0.0004412
+  },
+  {
+   "case_id": "case_066",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 8796,
+   "completion_tokens": 1719,
+   "cost_usd": 0.000927224,
+   "parsed": {
+    "reasoning": [
+     "One cup of milk tea with sugar is drunk on waking, with gradual sugar reduction agreed.",
+     "No plain milk is reported and the goal is weight loss, so no milk row is needed.",
+     "The 05:00 tea joins breakfast at 06:00, after the 30-minute waking cup gap."
+    ],
+    "current_cups": [
+     {
+      "cup": "05:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "05:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "The 05:00 tea is the only counted cup and joins breakfast meal_2 at 06:00, after the 30-minute waking gap."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "05:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate keeps sugar in tea despite agreed gradual reduction; golden reference removes sugar at breakfast.",
+   "judge_cost_usd": 0.0003672
+  },
+  {
+   "case_id": "case_067",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3544,
+   "completion_tokens": 596,
+   "cost_usd": 0.0008752,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee now and agreed to quit tea altogether, so there are no current cups.",
+     "No plain milk is reported in the recall, and the goal is weight loss with default mode, so no milk is needed.",
+     "There are no tea or coffee cups and no plain milk to place, so no beverages are attached to meals."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported, and weight-loss default mode does not require a milk row."
+    },
+    "placement_reasoning": [],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_068",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 18079,
+   "completion_tokens": 4944,
+   "cost_usd": 0.0014431088,
+   "parsed": {
+    "reasoning": [
+     "The patient currently has two milk teas with sugar, one at 07:30 with breakfast and one in the evening, and the agreed change makes the evening cup plain tea with no sugar.",
+     "No plain milk is recalled and the goal is weight loss rather than weight gain or muscle building, so no milk row is needed.",
+     "The 07:30 tea goes with breakfast and the evening plain tea goes with evening_snack, keeping both before the 19:00 cutoff and at least two hours apart."
+    ],
+    "current_cups": [
+     {
+      "cup": "07:30 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "07:30"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, dairy is not excluded, and the weight-loss goal does not require a milk supplement."
+    },
+    "placement_reasoning": [
+     "The 07:30 tea attaches to breakfast (meal_2) because it is the first host meal after the 30-minute waking gap.",
+     "The evening tea becomes plain tea and attaches to evening_snack (meal_5) at 16:30, before the 19:00 cutoff and more than 4 hours before sleep.",
+     "No plain milk is placed because none is recalled and the weight-loss goal does not require it."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "07:30 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_PLAIN_NO_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_PLAIN_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_069",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3025,
+   "completion_tokens": 643,
+   "cost_usd": 0.0002286672,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks no tea or coffee, and there are no agreed changes to tea or coffee.",
+     "No plain milk is drunk on its own, and the goal is maintain with default client mode, so no milk row is needed.",
+     "There are no tea or coffee cups or plain milk to place, so beverages is empty."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient does not drink plain milk on its own, and there is no weight-gain or muscle-building indication for adding milk."
+    },
+    "placement_reasoning": [],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_070",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 36106,
+   "completion_tokens": 4937,
+   "cost_usd": 0.001418028,
+   "parsed": {
+    "reasoning": [
+     "One milk tea with sugar daily, no time stated; agreed changes none.",
+     "No plain milk is currently drunk on its own, and no bedtime or late-night snack meal is planned for weight-gain milk.",
+     "The single tea joins breakfast at 09:00, after the wake gap and before the pre-sleep cutoff."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not_given"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is currently drunk on its own, and there is no bedtime or late-night snack meal to attach weight-gain milk."
+    },
+    "placement_reasoning": [
+     "The single tea has no stated time, so it joins breakfast at 09:00, after the 30-minute wake gap and before the 4-hour pre-sleep cutoff."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_071",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 5260,
+   "completion_tokens": 1178,
+   "cost_usd": 0.0003231275,
+   "parsed": {
+    "beverages": [
+     {
+      "attach_to": "meal_2",
+      "code": "TEA_MILK_SUGAR",
+      "cup": "07:00 tea",
+      "kind": "tea_coffee"
+     }
+    ],
+    "current_cups": [
+     {
+      "cup": "07:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "07:00"
+     }
+    ],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "No plain milk is recalled and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "The 07:00 tea is the only cup and must be at least 30 minutes after waking, so it joins breakfast at 07:30."
+    ],
+    "reasoning": [
+     "The patient drinks one cup of milk tea with sugar at about 07:00 with breakfast, and no tea or coffee changes were agreed.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is needed.",
+     "The 07:00 tea joins breakfast at meal_2 because the first cup must be at least 30 minutes after the 07:00 wake time."
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_072",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3508,
+   "completion_tokens": 563,
+   "cost_usd": 0.00016936275,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, so there are no current cups.",
+     "No plain milk is recalled and the goal is maintenance, so no milk row is needed.",
+     "No tea, coffee, or milk is given, so there are no beverage placements."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the patient is in maintenance mode, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "No beverages are given, so no placement is needed."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_073",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 4433,
+   "completion_tokens": 595,
+   "cost_usd": 0.000165795,
+   "parsed": {
+    "beverages": [],
+    "current_cups": [],
+    "milk_decision": {
+     "code": "TONED_MILK",
+     "give_milk": false,
+     "why": "The patient does not drink plain milk now, and the goal is weight loss rather than weight gain or muscle building."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups are planned, so there are no tea or coffee beverages to attach.",
+     "No plain milk is planned, so there is no milk beverage to attach."
+    ],
+    "reasoning": [
+     "The patient does not drink tea or coffee, and there are no agreed changes to add any.",
+     "Plain milk is not given because the patient does not drink it now and the goal is weight loss.",
+     "With no tea, coffee, or milk planned, no beverages are attached to meals."
+    ]
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_074",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 75160,
+   "completion_tokens": 10845,
+   "cost_usd": 0.003078088,
+   "parsed": {
+    "reasoning": [
+     "Two large cups of milk tea with stevia and no sugar, one at 11:00 and one in the evening; agreed changes none.",
+     "The patient drinks a glass of milk with Isabgol and stevia in the afternoon; type is not specified, so toned milk is used.",
+     "11:00 tea joins breakfast, afternoon milk joins evening_snack, and evening tea is after dinner with no late-night or bedtime meal, so it is not given."
+    ],
+    "current_cups": [
+     {
+      "cup": "11:00 tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "11:00"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "The patient drinks a glass of milk with Isabgol and stevia in the afternoon; type is not specified, so toned milk."
+    },
+    "placement_reasoning": [
+     "11:00 tea joins meal_2 breakfast, after the 30-minute waking gap.",
+     "Afternoon milk with Isabgol joins meal_4 evening_snack as the closest host meal.",
+     "Evening tea is after dinner and no late-night or bedtime meal exists, so it is not_given."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "11:00 tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate replaces the evening tea with toned milk, which is not an agreed change and drops a beverage the patient should keep (tea with milk, no sugar).",
+   "judge_cost_usd": 0.0004188
+  },
+  {
+   "case_id": "case_075",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 2955,
+   "completion_tokens": 652,
+   "cost_usd": 0.0002301088,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and no agreed changes add any cups.",
+     "No plain milk is recalled and the goal is maintenance with default mode, so no milk row is needed.",
+     "With no cups or milk to place, no beverages are attached to meals."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the maintenance goal does not require added milk."
+    },
+    "placement_reasoning": [],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_076",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 9384,
+   "completion_tokens": 1777,
+   "cost_usd": 0.0004848075,
+   "parsed": {
+    "beverages": [],
+    "current_cups": [],
+    "milk_decision": {
+     "code": "COW_MILK",
+     "give_milk": false,
+     "why": "No plain milk is drunk now, and no bedtime or late-night snack meal is planned for weight-gain milk."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups need placement.",
+     "No plain milk row is placed because there is no bedtime or late_night_snack host meal."
+    ],
+    "reasoning": [
+     "The patient does not drink tea or coffee now, and no tea or coffee changes were agreed.",
+     "No plain milk is drunk on its own now, and the weight-gain milk rule cannot place a bedtime or late-night snack milk because neither meal exists.",
+     "No tea, coffee, or milk beverages are placed."
+    ]
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [
+    [
+     "meal_4",
+     "COW_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "pass",
+   "reason": "The patient does not drink tea or coffee and the candidate correctly includes no beverages, which is consistent with the patient's habits and agreed changes.",
+   "judge_cost_usd": 0.0003508
+  },
+  {
+   "case_id": "case_077",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3402,
+   "completion_tokens": 856,
+   "cost_usd": 0.000662388,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and the occasional black coffee is not a daily cup.",
+     "No plain milk is drunk on its own, and weight-loss mode does not call for added milk.",
+     "There are no tea, coffee, or milk beverages to place."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk on its own and the goal is weight loss, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups need placement.",
+     "No plain milk row is needed."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_078",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 6805,
+   "completion_tokens": 1660,
+   "cost_usd": 0.00104042304,
+   "parsed": {
+    "reasoning": [
+     "One cup of milk tea with sugar is drunk on waking at 08:00, and no tea or coffee changes were agreed.",
+     "No plain milk is recalled, the goal is weight loss, and no weight-gain or muscle-building milk rule applies, so no milk row is added.",
+     "The 08:00 tea is delayed to the first allowed host meal, breakfast at 08:30, and attaches to meal_2."
+    ],
+    "current_cups": [
+     {
+      "cup": "08:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "08:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and the weight-loss goal does not call for a milk row."
+    },
+    "placement_reasoning": [
+     "The 08:00 tea joins meal_2 breakfast at 08:30, the first host meal after the 30-minute waking cup gap.",
+     "No milk is placed because the patient does not drink plain milk and the goal is weight loss."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "08:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_079",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 2361,
+   "completion_tokens": 559,
+   "cost_usd": 0.0003144548,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and no changes were agreed.",
+     "No plain milk is recalled and the goal is maintenance in default mode, so no milk is needed.",
+     "With no cups and no milk, there are no beverages to place."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient does not drink plain milk now, and maintenance mode does not require added milk."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cup and no plain milk are given, so no beverage is attached to a meal."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_080",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 23429,
+   "completion_tokens": 8530,
+   "cost_usd": 0.0026438688,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks one coffee and three milk teas with sugar on waking, mid-morning, 16:00 and 19:00, with no agreed tea/coffee changes.",
+     "No plain milk is planned because the patient is milk-averse.",
+     "Waking coffee goes with breakfast after the 60-minute thyroid gap, 16:00 tea goes with evening_snack, and mid-morning and 19:00 teas are not given because no allowed host slot fits."
+    ],
+    "current_cups": [
+     {
+      "cup": "waking coffee",
+      "drink": "coffee with milk, with sugar",
+      "usual_time": "on waking"
+     },
+     {
+      "cup": "mid-morning tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "mid-morning"
+     },
+     {
+      "cup": "16:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "16:00"
+     },
+     {
+      "cup": "19:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "19:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The patient is milk-averse, so no plain milk is planned."
+    },
+    "placement_reasoning": [
+     "Waking coffee is placed with breakfast at 08:30, which is the first host meal after the 60-minute thyroid gap.",
+     "Mid-morning tea is not given because breakfast is already used and there is no mid-morning host meal.",
+     "16:00 tea is placed with evening_snack at 16:00, matching the usual time.",
+     "19:00 tea is not given because evening_snack is occupied and late_night_snack is within 4 hours of sleep.",
+     "No plain milk row is added because the patient is milk-averse."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "waking coffee",
+      "code": "COFFEE_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "mid-morning tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "16:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "19:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "COFFEE_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "COFFEE_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_081",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 8191,
+   "completion_tokens": 1782,
+   "cost_usd": 0.000565974,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks one cup of milk tea with sugar at about 18:00, and no tea or coffee change was agreed.",
+     "No plain milk is recalled, and with weight loss and default mode there is no routine or goal reason to add milk.",
+     "The 18:00 tea goes with evening_snack, where it is taken with a snack and before the 4-hour pre-sleep cutoff."
+    ],
+    "current_cups": [
+     {
+      "cup": "18:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "18:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and weight loss/default mode does not require adding milk."
+    },
+    "placement_reasoning": [
+     "The 18:00 tea joins evening_snack at 18:00, with a snack and before the 19:00 sleep cutoff.",
+     "No milk is placed because no plain milk is given."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "18:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_082",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 18985,
+   "completion_tokens": 4746,
+   "cost_usd": 0.001478688,
+   "parsed": {
+    "reasoning": [
+     "One morning cup of milk tea with sugar at 07:00; the agreed change replaces it with plain tea, no sugar.",
+     "The patient drinks milk with sugar on its own in the evening, so one toned milk is included because the milk type is unspecified and dairy is not excluded.",
+     "The 07:00 plain tea joins breakfast (meal_2), and the evening milk joins evening_snack (meal_5) as the nearest allowed host meal."
+    ],
+    "current_cups": [
+     {
+      "cup": "07:00 tea",
+      "drink": "plain tea, no sugar (agreed change from milk tea with sugar)",
+      "usual_time": "07:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "The patient drinks milk with sugar on its own in the evening; the milk type is unspecified, so toned milk is used."
+    },
+    "placement_reasoning": [
+     "The 07:00 tea is at least 30 minutes after the 06:00 wake time and joins breakfast, meal_2.",
+     "The evening milk is drunk around 19:00-20:00, so it joins the nearest allowed host meal, evening_snack meal_5 at 17:00."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "07:00 tea",
+      "code": "TEA_PLAIN_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_PLAIN_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_PLAIN_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_083",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 8044,
+   "completion_tokens": 5176,
+   "cost_usd": 0.00475885,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar are the current habit, with no times specified, and the agreed change is to reduce sugar gradually.",
+     "No plain milk is recalled and the patient is on maintenance with default mode, so no milk row is needed.",
+     "The first tea goes with breakfast and the second with evening_snack, using no-sugar milk tea to reflect the agreed reduction."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the patient is on maintenance with default mode, so no milk row is needed."
+    },
+    "placement_reasoning": [
+     "First tea joins breakfast at 08:30, the earliest host meal after the 30-minute waking gap.",
+     "Second tea joins evening_snack at 16:30, keeping cups more than 2 hours apart and avoiding the 4 hours before sleep.",
+     "No plain milk is attached because none is recalled and no weight-gain or muscle-building goal applies."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_084",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 96860,
+   "completion_tokens": 18501,
+   "cost_usd": 0.0055052152,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks three cups of milk tea with sugar, with the first at 11:00 with breakfast and the other two at unspecified times.",
+     "No plain milk row is needed because the morning addition can be banana, the replacement is the preferred protein shake, and there is no bedtime or late-night snack meal for weight-gain milk.",
+     "The 11:00 tea joins breakfast, the remaining tea joins evening_snack, and the replaced cup is not given."
+    ],
+    "current_cups": [
+     {
+      "cup": "11:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "11:00"
+     },
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not stated"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "The morning add can be banana, and the replacement is the preferred protein shake; no plain milk habit or bedtime/late-night snack slot requires milk."
+    },
+    "placement_reasoning": [
+     "The 11:00 tea is 1 hour after waking and joins breakfast (meal_2).",
+     "The remaining tea joins evening_snack (meal_4), 6 hours after the first cup and well before the 4-hour pre-sleep cutoff.",
+     "Tea 2 is replaced by the preferred protein shake, so it is not given."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "11:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_4"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate keeps sugar in tea despite agreed gradual reduction and replacement of one sugary tea with plain milk or protein shake.",
+   "judge_cost_usd": 0.000392
+  },
+  {
+   "case_id": "case_085",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 37280,
+   "completion_tokens": 10105,
+   "cost_usd": 0.0030712488,
+   "parsed": {
+    "reasoning": [
+     "Two cups milk tea with sugar are the current habit, with gradual sugar reduction agreed.",
+     "No plain milk is drunk now and the goal is weight loss, so no milk row is added.",
+     "The 08:30 tea goes with breakfast and the 16:00 tea with evening_snack."
+    ],
+    "current_cups": [
+     {
+      "cup": "08:30 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "08:30"
+     },
+     {
+      "cup": "16:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "16:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk now and the goal is weight loss, so no milk row is added."
+    },
+    "placement_reasoning": [
+     "The 08:30 tea joins breakfast (meal_2) after the 30-minute waking gap.",
+     "The 16:00 tea joins evening_snack (meal_5), well before the 4-hour pre-sleep cutoff."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "08:30 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "16:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate ignores the agreed change to reduce sugar in tea and keeps sugar in both cups.",
+   "judge_cost_usd": 0.000372
+  },
+  {
+   "case_id": "case_086",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 6609,
+   "completion_tokens": 1830,
+   "cost_usd": 0.001570832,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks one cup of milk tea with sugar around 12:00, with no agreed changes.",
+     "No plain milk is given because none is recalled and the weight-gain milk rule has no bedtime or late-night snack meal to attach to.",
+     "The 12:00 tea goes with mid_morning at 11:00, the nearest allowed host before lunch."
+    ],
+    "current_cups": [
+     {
+      "cup": "12:00 tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "12:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and there is no bedtime or late_night_snack meal for weight-gain milk."
+    },
+    "placement_reasoning": [
+     "The 12:00 tea joins mid_morning at 11:00, the nearest allowed host before lunch.",
+     "No milk row is added because no plain milk is recalled and no bedtime or late_night_snack meal exists."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "12:00 tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_3",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_087",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 7379,
+   "completion_tokens": 929,
+   "cost_usd": 0.000299448,
+   "parsed": {
+    "reasoning": [
+     "The table says the patient does not drink tea or coffee, and no agreed changes add any cups.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is needed.",
+     "There are no cups or milk to place, so beverages is empty."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and weight loss does not require a milk row."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups and no plain milk are to be placed."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_088",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 14843,
+   "completion_tokens": 4246,
+   "cost_usd": 0.002171158,
+   "parsed": {
+    "reasoning": [
+     "One evening cup of milk tea with sugar is the current habit, and the agreed change replaces it with green tea without milk or sugar.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is needed.",
+     "The evening tea becomes green tea without sugar and attaches to evening_snack at 17:00, well before the 4-hour pre-sleep cutoff."
+    ],
+    "current_cups": [
+     {
+      "cup": "evening tea",
+      "drink": "green tea, no sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal is weight loss, so no milk is added."
+    },
+    "placement_reasoning": [
+     "The evening tea is replaced by green tea without sugar and joins evening_snack at 17:00, which is allowed and before the 20:00 cutoff."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "GREEN_TEA_NO_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "GREEN_TEA_NO_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_4",
+     "GREEN_TEA_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_089",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 5502,
+   "completion_tokens": 1326,
+   "cost_usd": 0.000705548,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and no agreed changes add any cups.",
+     "No plain milk is taken on its own, the goal is maintenance, and client mode is default, so no milk row is needed.",
+     "There are no tea or coffee cups or milk to place, so no beverages are attached."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk on its own and no weight-gain or muscle-building indication applies."
+    },
+    "placement_reasoning": [],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_090",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 19530,
+   "completion_tokens": 5179,
+   "cost_usd": 0.002184172,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks one cup of milk tea without sugar with breakfast around 08:30, and no tea or coffee changes were agreed.",
+     "No plain milk is recalled on its own, and there is no bedtime or late-night snack slot for a muscle-building milk add-on.",
+     "The 08:30 tea joins breakfast at meal_2; no milk row is given."
+    ],
+    "current_cups": [
+     {
+      "cup": "08:30 tea",
+      "drink": "tea with milk, no sugar",
+      "usual_time": "08:30"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled on its own, and no bedtime or late-night snack slot exists for a muscle-building milk add-on."
+    },
+    "placement_reasoning": [
+     "The 08:30 tea joins breakfast at meal_2, after the 30-minute waking gap and well before the 4-hour pre-sleep cutoff.",
+     "No milk row is placed because plain milk is not given."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "08:30 tea",
+      "code": "TEA_MILK_NO_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_NO_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "pass",
+   "reason": "Candidate respects the patient's habit of one milk tea without sugar at breakfast and does not add or remove any beverages beyond the agreed plan; the absence of toned milk at evening snack is clinically acceptable as it is not a required beverage.",
+   "judge_cost_usd": 0.0004352
+  },
+  {
+   "case_id": "case_091",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 13450,
+   "completion_tokens": 3232,
+   "cost_usd": 0.001662838,
+   "parsed": {
+    "reasoning": [
+     "No tea or coffee habit, so there are no current cups.",
+     "The patient drinks milk on its own morning and evening, so give one TONED_MILK row because no milk type is stated.",
+     "The morning milk attaches to breakfast, the first allowed host meal after waking, and there are no tea or coffee rows."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "The patient drinks milk on its own in the morning and evening; no milk type is stated, so toned milk."
+    },
+    "placement_reasoning": [
+     "Morning milk joins breakfast, the first allowed host meal after waking."
+    ],
+    "beverages": [
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_092",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 50953,
+   "completion_tokens": 9531,
+   "cost_usd": 0.00480696,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk chai with sugar, mid-morning and evening; agreed changes none.",
+     "No plain milk is recalled and the goal is weight loss, so no milk row is added.",
+     "The mid-morning tea is not given because the first cup must be at least 60 minutes after waking and breakfast is too early, while the evening tea joins evening_snack."
+    ],
+    "current_cups": [
+     {
+      "cup": "mid-morning tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "mid-morning"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and the goal is weight loss, so no milk is added."
+    },
+    "placement_reasoning": [
+     "The mid-morning tea cannot attach to breakfast because the first cup must be at least 60 minutes after waking, and no later host meal fits its mid-morning time.",
+     "The evening tea attaches to evening_snack, matching its usual evening time and staying within the 4-hour pre-sleep limit.",
+     "No plain milk is placed because none is recalled and the goal is weight loss."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "mid-morning tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "not_given"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": false,
+   "verdict": "fail",
+   "reason": "Candidate drops the mid-morning tea (meal_2) which the patient habitually drinks and has no agreed change to remove.",
+   "judge_cost_usd": 0.0003468
+  },
+  {
+   "case_id": "case_093",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 4024,
+   "completion_tokens": 791,
+   "cost_usd": 0.000437388,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and no changes were agreed.",
+     "No plain milk is reported and the goal is weight loss, so no milk is needed.",
+     "No tea, coffee, or milk is placed, leaving beverages empty."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is reported and the goal is weight loss, so no milk is needed."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups or plain milk are given, so no beverages are placed."
+    ],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_094",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 3424,
+   "completion_tokens": 804,
+   "cost_usd": 0.0002776688,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee, and there are no agreed changes to tea or coffee.",
+     "No plain milk is drunk on its own, the goal is weight loss, and the default mode does not require a milk row.",
+     "There are no tea, coffee, or milk beverages to place, so no beverage rows are added."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk now, and weight-loss default mode does not require added milk."
+    },
+    "placement_reasoning": [],
+    "beverages": []
+   },
+   "placed_beverages": [],
+   "error": null,
+   "golden": [],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_095",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 101630,
+   "completion_tokens": 14118,
+   "cost_usd": 0.003994228,
+   "parsed": {
+    "reasoning": [
+     "Three cups of milk tea with sugar daily, times unspecified; the agreed change replaces one with unsweetened herbal tea and reduces sugar gradually.",
+     "No separate plain milk is taken on its own; the breakfast glass is with paratha, so no milk row is added.",
+     "Place the two milk teas at breakfast and mid_morning, and the unsweetened herbal tea at evening_snack."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 2",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     },
+     {
+      "cup": "tea 3",
+      "drink": "unsweetened herbal tea",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is drunk on its own; breakfast milk is part of the meal."
+    },
+    "placement_reasoning": [
+     "The first milk tea joins breakfast at 08:00, after the 30-minute waking gap.",
+     "The second milk tea joins mid_morning at 11:00, keeping cups at least two hours apart.",
+     "The unsweetened herbal tea joins evening_snack at 16:30, before the 4-hour pre-sleep cutoff."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 2",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "tea 3",
+      "code": "GREEN_TEA_NO_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "GREEN_TEA_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TONED_MILK"
+    ],
+    [
+     "meal_3",
+     "TEA_MILK_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "TEA_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate keeps sugar in tea at meals 2 and 3, ignoring the agreed gradual sugar reduction; also does not replace one tea with plain warm water or unsweetened herbal tea as agreed.",
+   "judge_cost_usd": 0.0004476
+  },
+  {
+   "case_id": "case_096",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 5969,
+   "completion_tokens": 1740,
+   "cost_usd": 0.0005857188,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk tea with sugar are the current habit, one with breakfast and one in the evening, with no agreed changes.",
+     "No plain milk is recalled, and weight loss/default mode does not require a milk row, so milk is not given.",
+     "Breakfast tea joins breakfast at meal_2 after the 30-minute waking gap, and evening tea joins evening_snack at meal_4, both more than 4 hours before sleep."
+    ],
+    "current_cups": [
+     {
+      "cup": "breakfast tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "with breakfast, no time said"
+     },
+     {
+      "cup": "evening tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "evening, no time said"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and weight loss/default mode does not require a milk row."
+    },
+    "placement_reasoning": [
+     "Breakfast tea attaches to meal_2 at 09:30, satisfying the 30-minute post-wake gap.",
+     "Evening tea attaches to meal_4 at 17:30, at least 2 hours after the first cup and before the 4-hour pre-sleep cutoff."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "breakfast tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "evening tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_4"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_4"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ],
+    [
+     "meal_4",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_097",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 7889,
+   "completion_tokens": 1435,
+   "cost_usd": 0.0004826172,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks one cup of milk tea with a little sugar daily, with no agreed tea or coffee changes.",
+     "No plain milk is recalled and weight loss/default mode does not require added milk, so no milk row is given.",
+     "The single tea joins breakfast at 07:00, the nearest allowed morning meal after the 30-minute post-waking gap."
+    ],
+    "current_cups": [
+     {
+      "cup": "tea",
+      "drink": "tea with milk, with sugar",
+      "usual_time": "not specified"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and weight loss/default mode does not require added milk."
+    },
+    "placement_reasoning": [
+     "The tea is placed with breakfast because it is the first allowed host meal after the required 30-minute gap and no usual time was specified."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "tea",
+      "code": "TEA_MILK_SUGAR",
+      "attach_to": "meal_2"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TEA_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "TEA_MILK_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_098",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 24313,
+   "completion_tokens": 6775,
+   "cost_usd": 0.0020736088,
+   "parsed": {
+    "reasoning": [
+     "Two cups of milk coffee with sugar, one on waking around 05:00 and one after dinner around 21:00, with an agreed gradual sugar reduction.",
+     "No plain milk is given because none is recalled and the goal is weight loss rather than weight gain or muscle building.",
+     "The 05:00 coffee goes with breakfast (meal_2) as the first host meal after the waking gap, while the 21:00 coffee is not given because it falls within 4 hours of sleep and no late-night or bedtime meal exists."
+    ],
+    "current_cups": [
+     {
+      "cup": "05:00 coffee",
+      "drink": "coffee with milk, with sugar",
+      "usual_time": "05:00"
+     },
+     {
+      "cup": "21:00 coffee",
+      "drink": "coffee with milk, with sugar",
+      "usual_time": "21:00"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled and no weight-gain or muscle-building indication requires it."
+    },
+    "placement_reasoning": [
+     "The 05:00 coffee joins breakfast (meal_2), the first host meal after the 30-minute waking cup gap.",
+     "The 21:00 coffee is not given because it is within 4 hours of sleep and there is no late_night_snack or bedtime meal to host it."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "05:00 coffee",
+      "code": "COFFEE_MILK_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "21:00 coffee",
+      "code": "COFFEE_MILK_SUGAR",
+      "attach_to": "not_given"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "COFFEE_MILK_SUGAR",
+     "attach_to": "meal_2"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "COFFEE_MILK_NO_SUGAR"
+    ]
+   ],
+   "exact": false,
+   "same_meals": true,
+   "verdict": "fail",
+   "reason": "Candidate keeps sugar in coffee, ignoring the agreed gradual reduction of sugar; also places coffee at breakfast instead of post-waking as per patient habit.",
+   "judge_cost_usd": 0.0003896
+  },
+  {
+   "case_id": "case_099",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 4335,
+   "completion_tokens": 1141,
+   "cost_usd": 0.0003795688,
+   "parsed": {
+    "reasoning": [
+     "The patient does not drink tea or coffee and no tea or coffee changes were agreed, so there are no cups to place.",
+     "Plain milk is not in the recall, but weight-gain mode with no milk aversion calls for toned milk because no milk type was specified.",
+     "No tea or coffee rows are needed, and the toned milk attaches to late_night_snack because no bedtime meal exists."
+    ],
+    "current_cups": [],
+    "milk_decision": {
+     "give_milk": true,
+     "code": "TONED_MILK",
+     "why": "Weight-gain mode with no milk aversion and no specified milk type; no bedtime meal is planned, so late_night_snack is used."
+    },
+    "placement_reasoning": [
+     "No tea or coffee cups are placed because the patient drinks none.",
+     "The toned milk attaches to late_night_snack, the available host meal used when no bedtime meal is planned."
+    ],
+    "beverages": [
+     {
+      "kind": "milk",
+      "cup": null,
+      "code": "TONED_MILK",
+      "attach_to": "meal_7"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "TONED_MILK",
+     "attach_to": "meal_7"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_7",
+     "TONED_MILK"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  },
+  {
+   "case_id": "case_100",
+   "split": "regression",
+   "status": "done",
+   "attempts": 1,
+   "refusals": [],
+   "latency_ms": 9759,
+   "completion_tokens": 2831,
+   "cost_usd": 0.001333178,
+   "parsed": {
+    "reasoning": [
+     "The patient drinks three strong black coffees without sugar daily with no fixed time, and no tea or coffee changes were agreed.",
+     "No plain milk is drunk on its own and the goal is weight loss in default mode, so no milk row is needed.",
+     "The three black coffees are placed with breakfast, mid_morning and evening_snack, at least two hours apart and within the allowed host meals."
+    ],
+    "current_cups": [
+     {
+      "cup": "black coffee",
+      "drink": "black coffee, no sugar",
+      "usual_time": "not_mentioned"
+     },
+     {
+      "cup": "black coffee 2",
+      "drink": "black coffee, no sugar",
+      "usual_time": "not_mentioned"
+     },
+     {
+      "cup": "black coffee 3",
+      "drink": "black coffee, no sugar",
+      "usual_time": "not_mentioned"
+     }
+    ],
+    "milk_decision": {
+     "give_milk": false,
+     "code": "TONED_MILK",
+     "why": "No plain milk is recalled, and weight loss/default mode does not call for a milk row."
+    },
+    "placement_reasoning": [
+     "First black coffee joins breakfast as the first allowed host meal after the waking gap.",
+     "Second black coffee joins mid_morning, 3.5 hours after breakfast.",
+     "Third black coffee joins evening_snack, 7.5 hours after mid_morning and the last allowed host meal."
+    ],
+    "beverages": [
+     {
+      "kind": "tea_coffee",
+      "cup": "black coffee",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "meal_2"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "black coffee 2",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "meal_3"
+     },
+     {
+      "kind": "tea_coffee",
+      "cup": "black coffee 3",
+      "code": "BLACK_COFFEE_NO_SUGAR",
+      "attach_to": "meal_5"
+     }
+    ]
+   },
+   "placed_beverages": [
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_2"
+    },
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_3"
+    },
+    {
+     "code": "BLACK_COFFEE_NO_SUGAR",
+     "attach_to": "meal_5"
+    }
+   ],
+   "error": null,
+   "golden": [
+    [
+     "meal_2",
+     "BLACK_COFFEE_NO_SUGAR"
+    ],
+    [
+     "meal_3",
+     "BLACK_COFFEE_NO_SUGAR"
+    ],
+    [
+     "meal_5",
+     "BLACK_COFFEE_NO_SUGAR"
+    ]
+   ],
+   "exact": true,
+   "same_meals": true,
+   "verdict": "pass",
+   "reason": "identical to golden"
+  }
+ ]
+}

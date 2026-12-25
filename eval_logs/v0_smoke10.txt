@@ -1,0 +1,40 @@
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/shaanraza/beverage_planner_assignment/candidate_pack/eval.py", line 84, in _eval_one
+    verdict, reason = judge_output(client, case, res.parsed, args.judge_model)
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shaanraza/beverage_planner_assignment/candidate_pack/eval.py", line 46, in judge_output
+    resp = client.chat.completions.create(
+        model=judge_model,
+    ...<5 lines>...
+        ],
+    )
+  File "/Users/shaanraza/beverage_planner_assignment/candidate_pack/.venv/lib/python3.14/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/shaanraza/beverage_planner_assignment/candidate_pack/.venv/lib/python3.14/site-packages/openai/resources/chat/completions/completions.py", line 1644, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/shaanraza/beverage_planner_assignment/candidate_pack/.venv/lib/python3.14/site-packages/openai/_base_client.py", line 2173, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shaanraza/beverage_planner_assignment/candidate_pack/.venv/lib/python3.14/site-packages/openai/_base_client.py", line 1792, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/shaanraza/beverage_planner_assignment/candidate_pack/.venv/lib/python3.14/site-packages/openai/_base_client.py", line 1929, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.APIStatusError: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 65536 tokens, but can only afford 21255. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account
