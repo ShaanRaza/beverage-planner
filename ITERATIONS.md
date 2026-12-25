@@ -2,7 +2,7 @@
 
 The [agent log](agent_log.md) supplies context for the experiments and decisions. The linked evaluation files are the source for run labels, sample sizes, and measured results. All full runs used the same 100-case benchmark, including 21 production failure cases and 79 regression cases. Prompt snapshots are in [eval_logs/prompts](eval_logs/prompts/).
 
-**Baseline to final, 100 cases:** first-attempt passes rose from **93 to 100**, exhausted runs fell from **1 to 0**, and p95 dropped from **96.860 s to 1.643 s**. Exact matches rose from **71 to 87**, and exact or judge-accepted cases rose from **79 to 94**. The final run used zero retries and zero fallbacks.
+**Baseline to final, 100 cases:** first-attempt passes rose from **93 to 100**, exhausted runs fell from **1 to 0**, and p95 dropped from **96.860 s to 1.643 s**. Exact matches rose from **71 to 87**, and exact or judge-accepted cases rose from **79 to 94**. The final run used zero retries and zero fallbacks. Three later reruns of the same version are listed below.
 
 ## Saved runs
 
@@ -27,6 +27,9 @@ The [agent log](agent_log.md) supplies context for the experiments and decisions
 | [v8 per-cup decisions](eval_logs/v8.json) | 100 | 100 | 0 | 0 | 0.903 s | 2.115 s | 2.474 s | 2.533 s | 79.2 | 82 | 88 |
 | [v9 targeted check](eval_logs/v9_targeted.json) | 15 | 15 | 0 | 0 | 1.095 s | 2.300 s | 2.300 s | 2.300 s | 110.4 | 10 | — |
 | [v9 final](eval_logs/final.json) | 100 | 100 | 0 | 0 | 0.884 s | 1.643 s | 2.046 s | 2.164 s | 80.2 | 87 | 94 |
+| [v9 rerun 1](eval_logs/v9_rerun1.json) | 100 | 100 | 0 | 0 | 0.846 s | 2.536 s | 2.833 s | 2.864 s | 80.1 | 87 | 95 |
+| [v9 rerun 2](eval_logs/v9_rerun2.json) | 100 | 100 | 0 | 0 | 0.786 s | 1.173 s | 1.264 s | 1.787 s | 80.9 | 85 | 94 |
+| [v9 rerun 3](eval_logs/v9_rerun3.json) | 100 | 99 | 0 | 0 | 0.780 s | 2.174 s | 3.559 s | 6.576 s | 80.6 | 85 | 95 |
 
 ## v0 · Establish the baseline
 
@@ -74,4 +77,4 @@ Require a key for each patient cup, have the LLM decide what to keep, drop, or c
 
 ## Limits of the comparison
 
-The agent log describes three final full runs. The saved [v9.json](eval_logs/v9.json) and [final.json](eval_logs/final.json) are byte-identical, and the other saved v9 benchmark has 15 cases. The artifacts therefore verify **one distinct full v9 run**. Repeatability evidence comes from the v6 runs. The same 100 cases were used to tune the changes, and the 15 constructed cases give only a small additional check.
+The saved [v9.json](eval_logs/v9.json) and [final.json](eval_logs/final.json) are the same run. With the three reruns on 25 December, v9 has **four distinct full runs**: 100, 100, 100 and 99 valid on the first attempt, 85 to 87 exact and 94 to 95 quality passes. The one retry was a timeout on case 006 in rerun 3. Placements were the same in all four runs for 96/100 cases; 006, 032, 056 and 099 varied. The same 100 cases were used to tune the changes, and the 15 constructed cases give only a small additional check.

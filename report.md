@@ -6,7 +6,7 @@ what happens to each cup and lets code place the cups on meals.
 
 | 100 cases | Original | Final |
 |---|---|---|
-| Valid on attempt 1 | 93 | **100** (also in every 100-case run since v2) |
+| Valid on attempt 1 | 93 | **100** (99 in one of three later reruns) |
 | All attempts failed | 1 | **0** |
 | p50 latency | 13.5 s | **0.88 s** |
 | p95 latency | 96.9 s | **1.64 s** |
@@ -16,6 +16,10 @@ what happens to each cup and lets code place the cups on meals.
 | Identical, or accepted by the judge | 79 | **94** |
 
 On the 21 production failures, identical answers went from 12 to 18.
+
+I then ran the final version three more times on all 100 cases (`eval_logs/v9_rerun1.json` to `v9_rerun3.json`). Valid on attempt 1:
+100, 100 and 99. In the last run, case 006 hit the 4 s limit once and succeeded on the retry. No run was exhausted or used the
+fallback. p95 was 2.54, 1.17 and 2.17 s, and the slowest case took 6.58 s. 87, 85 and 85 were identical, and 95, 94 and 95 passed with the judge.
 
 ## Causes
 
@@ -58,9 +62,9 @@ Six cases in the final run (`eval_logs/final.json`) are neither identical nor ac
 - I tuned the prompt on these 100 cases with the goldens visible, so expect somewhat lower quality on new patients. The fifteen made-up edge
   cases all passed, five of them on agreed changes in new wording, but fifteen is a small check.
 - The original failed less here than in production, where about 5% of runs exhausted all attempts.
-- The final version has one full run. The earlier v6 gave 83 identical in all of its four runs, so 87 is probably a real gain, not proven.
-- Runs of 100 with no failure do not prove a zero failure rate.
-- Latency depends on which OpenRouter provider answers. Over all judged runs of the new versions p95 was 1.3 to 2.1 s.
+- The final version has four full runs, with 85 to 87 identical. The earlier v6 gave 83 in all four of its runs, so the gain is small but held in every run.
+- Four final runs with no exhausted case do not prove a zero failure rate.
+- Latency depends on which OpenRouter provider answers. Over all judged runs of the new versions p95 was 1.2 to 2.5 s.
 - The original ran in two batches (40 and 60 cases), and the judge is itself a model.
 
 ## Recommendations
@@ -82,4 +86,4 @@ python eval.py                   # 100 cases with the judge, about $0.025
 python eval.py --v0 --sample 40 --max-cost 0.13   # the original planner, about $0.11
 ```
 
-`baseline_v0/` is the original planner with only cost tracking added. New OpenRouter spend for this work was about $0.48.
+`baseline_v0/` is the original planner with only cost tracking added. New OpenRouter spend for this work was about $0.52, including the reruns.
