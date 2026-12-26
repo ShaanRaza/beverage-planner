@@ -42,6 +42,7 @@ Return JSON: {"verdict": "pass" | "fail", "reason": "<1-2 concise sentences>"}."
 
 
 def pairs(rows: list[dict[str, str]]) -> list[tuple[str, str]]:
+    # Normalize placements so response order cannot affect the comparison.
     return sorted((r["attach_to"], r["code"]) for r in rows)
 
 
@@ -70,6 +71,7 @@ def judge_output(
 
 
 def pick_cases(cases: list[dict[str, Any]], limit: int, sample: int, ids: str) -> list[dict[str, Any]]:
+    # Explicit IDs take priority, followed by an evenly spaced sample or a prefix.
     if ids:
         wanted = {f"case_{int(i):03d}" for i in ids.split(",")}
         return [c for c in cases if isinstance(case_id := c.get("case_id"), str) and case_id in wanted]
@@ -84,6 +86,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     lats = sorted(r["latency_ms"] for r in rows)
 
     def quality(sub: list[dict[str, Any]]) -> dict[str, Any]:
+        # Count both exact matches and judge decisions. Skips and judge errors stay out.
         judged = [r for r in sub if r["verdict"] in ("pass", "fail")]
         return {
             "n": len(sub),
@@ -146,6 +149,7 @@ def main() -> None:
 
     def _plan(case: dict[str, Any]) -> dict[str, Any] | None:
         nonlocal spent
+        # Check recorded spend before starting. Work already in flight can exceed the cap.
         if spent >= args.max_cost:
             return None
         res = runner.run_case(client, case, model=args.model)
@@ -155,6 +159,7 @@ def main() -> None:
 
     def _grade(row: dict[str, Any]) -> dict[str, Any]:
         nonlocal spent
+        # Input failures have no planner output to compare or send to the judge.
         if row["status"] == "failed" and row["attempts"] == 0:
             row.update(golden=None, exact=False, same_meals=False, verdict="fail", reason=row["error"])
             return row
@@ -162,8 +167,10 @@ def main() -> None:
         golden = pairs(case["golden_output"]["beverages"])
         got = pairs(row["placed_beverages"])
         row["golden"] = golden
+        # An exact match needs both meal IDs and codes. The second metric compares meal IDs.
         row["exact"] = row["status"] == "done" and got == golden
         row["same_meals"] = row["status"] == "done" and [m for m, _ in got] == [m for m, _ in golden]
+        # Only successful runs that differ from the reference can reach the model judge.
         if row["exact"]:
             row["verdict"], row["reason"] = "pass", "identical to golden"
         elif row["status"] != "done":
@@ -179,6 +186,7 @@ def main() -> None:
 
     t0 = time.perf_counter()
     with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
+        # A saved log skips new planner calls. Grading still uses the current reference cases.
         if args.rejudge:
             rows = json.loads(Path(args.rejudge).read_text(encoding="utf-8"))["rows"]
         else:
@@ -186,6 +194,7 @@ def main() -> None:
             rows = [r for r in pool.map(_plan, picked) if r]
             if len(rows) < len(picked):
                 print(f"!! stopped at --max-cost: {len(rows)}/{len(picked)} cases ran")
+        # Grade after planning. Judge time contributes to eval wall time, outside planner latency.
         rows = list(pool.map(_grade, rows))
     if not rows:
         raise SystemExit("no cases ran")

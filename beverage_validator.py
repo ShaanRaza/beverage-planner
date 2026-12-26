@@ -81,6 +81,7 @@ class Rules:
             return True
         if self.wake is None:
             return self.sleep is None or (self.sleep - t) % 1440 >= SLEEP_GAP_MIN
+        # Minutes since waking keep times in order even when sleep is after midnight.
         after_wake = (t - self.wake) % 1440
         if self.sleep is None:
             return after_wake >= self.wake_gap
@@ -89,6 +90,7 @@ class Rules:
 
 def allowed_codes(host_meals: list[dict[str, Any]], rules: Rules) -> dict[str, list[str]]:
     """Legal codes per host meal id, always including "none"."""
+    # Tea and coffee use timing and sugar rules. Plain milk uses the host's milk flag.
     allowed: dict[str, list[str]] = {}
     for meal in host_meals:
         codes: set[str] = set()
@@ -154,6 +156,7 @@ def reply_options(
 
 def beverage_schema(options: dict[str, list[str]]) -> dict[str, Any]:
     """Strict schema: short notes first, then one enum per decision."""
+    # Cup keys and milk fields come from this case, so each decision gets its own enum.
     properties: dict[str, Any] = {note: {"type": "string"} for note in NOTES}
     properties |= {key: {"type": "string", "enum": values} for key, values in options.items()}
     return {
@@ -173,6 +176,7 @@ def beverage_schema(options: dict[str, list[str]]) -> dict[str, Any]:
 
 def contract_problems(payload: Any, options: dict[str, list[str]]) -> list[str]:
     """Refusal reasons, empty when valid. Repeats the schema because not every provider enforces it."""
+    # Check the decision values here. The response schema also covers note fields and extra keys.
     if not isinstance(payload, dict):
         return ["reply is not a JSON object"]
     return [
@@ -216,6 +220,7 @@ def assign_cups(
     start = rules.wake or 0
     hosts = sorted(host_meals, key=lambda m: ((_minutes(m["time"]) or 0) - start) % 1440)
     plan = {m["id"]: NONE for m in hosts}
+    # Reserve the selected milk meal before assigning tea or coffee.
     if payload["milk_meal"] != NONE:
         plan[payload["milk_meal"]] = payload["milk_code"]
     minute = {m["id"]: ((_minutes(m["time"]) or 0) - start) % 1440 for m in hosts}
@@ -227,6 +232,7 @@ def assign_cups(
     untimed: list[str] = []
     late: list[str] = []
     given_up: set[str] = set()  # meals of dropped cups; an untimed cup must not take their place
+    # Group kept cups by timing. Reserve dropped cups' usual slots from untimed replacements.
     for label, (_, when) in cups.items():
         code, usual = payload[label], _usual_minute(when, hosts, rules)
         after_wake = None if usual is None else (usual - start) % 1440
@@ -248,6 +254,7 @@ def assign_cups(
 
     given = 0
 
+    # A placement must fit the cup limit, use an empty meal, and allow this drink code.
     def put(meal_id: str, code: str) -> bool:
         nonlocal given
         if given >= rules.max_cups or plan[meal_id] != NONE or code not in allowed[meal_id]:
@@ -294,6 +301,7 @@ def place_beverages(
     milk = [meal_id for meal_id in ordered if payload[meal_id] in MILK_CODES]
     notes: list[str] = []
 
+    # Walk in time order and keep a cup only if it is far enough from the last one kept.
     spaced: list[str] = []
     for meal_id in cups:
         if spaced and minute[meal_id] - minute[spaced[-1]] < CUP_SPACING_MIN:
@@ -307,6 +315,7 @@ def place_beverages(
     for extra in milk[1:]:
         notes.append(f"dropped the milk at {extra}: at most one milk")
 
+    # The chart receives only placed codes and meal IDs. Adjustment notes are returned separately.
     placed = [{"code": payload[meal_id], "attach_to": meal_id} for meal_id in [*spaced, *milk[:1]]]
     return sorted(placed, key=lambda b: (b["attach_to"], b["code"])), notes
 
@@ -343,4 +352,5 @@ def fallback_payload(
         if (changed or code not in options[label]) and code.endswith("_SUGAR") and not code.endswith("_NO_SUGAR"):
             code = code.replace("_SUGAR", "_NO_SUGAR")
         payload[label] = code
+    # The fallback makes no plain-milk placement. The code fills the required reply field.
     return payload | {"milk_meal": NONE, "milk_code": "TONED_MILK"}

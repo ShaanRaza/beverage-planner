@@ -71,6 +71,7 @@ def run_case(
     model: str | None = None,
 ) -> RunResult:
     """Run beverage_planner on a single case: up to 3 attempts inside one 8-second budget."""
+    # Reject an unusable ID before timing the run or spending a model attempt.
     case_id = case.get("case_id")
     if not isinstance(case_id, str) or not case_id.strip():
         return RunResult(
@@ -82,10 +83,12 @@ def run_case(
 
     t0 = time.perf_counter()
     sys_prompt = system_prompt if system_prompt is not None else PROMPT_PATH.read_text(encoding="utf-8")
+    # Build meal eligibility for local placement and reply options for the model.
     rules = bv.Rules.from_case(case)
     allowed = bv.allowed_codes(case["host_meals"], rules)
     cups = bv.cup_table(case, rules)
     options = bv.reply_options(case, cups, rules)
+    # Build the request once. Retries reuse the same prompt, schema, and options.
     request = {
         "model": model or DEFAULT_MODEL,
         "temperature": DEFAULT_TEMPERATURE,
@@ -101,19 +104,23 @@ def run_case(
     payload: dict[str, Any] | None = None
 
     while payload is None and result.attempts < MAX_ATTEMPTS:
+        # Stop starting model calls when less than half a second is left in the budget.
         left = TIMEOUT_SECONDS - (time.perf_counter() - t0)
         if left < 0.5:
             break
         result.attempts += 1
         try:
+            # Bound how long this caller waits. A timed-out wait can leave the request running.
             resp = _CALLS.submit(client.chat.completions.create, **request).result(
                 timeout=min(ATTEMPT_SECONDS, left)
             )
+            # Count reported usage before checking whether the response is usable.
             if resp.usage:
                 result.completion_tokens += resp.usage.completion_tokens or 0
                 result.cost_usd += getattr(resp.usage, "cost", None) or 0.0
             result.provider = getattr(resp, "provider", None)
             reply = json.loads(resp.choices[0].message.content or "")
+            # Check that each model decision is an allowed value for this case.
             problems = bv.contract_problems(reply, options)
         except Exception as exc:  # noqa: BLE001  (timeout, API error or bad JSON: all mean "try again")
             problems = [f"{type(exc).__name__}: {exc}"[:300]]
@@ -122,11 +129,13 @@ def run_case(
         else:
             payload = reply
 
+    # If no reply passes, create decisions locally and flag the fallback for review.
     if payload is None:
         payload = bv.fallback_payload(case, cups, options)
         result.fallback = True
         result.error = "; ".join(result.refusals[-1]) if result.refusals else "time budget spent"
     result.parsed = payload
+    # Either payload follows the same local placement rules. Timing includes this work.
     result.placed_beverages, result.adjustments = bv.place_beverages(
         bv.assign_cups(payload, cups, case["host_meals"], allowed, rules), case["host_meals"], rules
     )
