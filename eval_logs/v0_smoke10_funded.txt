@@ -1,9 +1,0 @@
-
-=== Beverage Planner Eval (10 cases) ===
-  Contract pass (final):      10/10 (100.0%)
-  Contract pass (attempt 1):  8/10 (80.0%)
-  Exhausted (3/3 failed):     0/10 (0.0%)
-  Total retries triggered:    2
-  Latency (end-to-end):       p50=33115ms  p95=89449ms  max=89449ms
-  Avg completion tokens:      8585.5
-  Judge pass rate:            2/10 (20.0%)

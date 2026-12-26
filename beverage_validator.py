@@ -24,7 +24,7 @@ NO_GREEN_TEA_SLOTS = ("late_night_snack", "bedtime")
 DRINK_CODES = frozenset({
     "TEA_MILK_SUGAR",
     "TEA_MILK_NO_SUGAR",
-    "TEA_PLAIN_SUGAR",  # in the goldens (case_047) but missing from the original enum
+    "TEA_PLAIN_SUGAR",
     "TEA_PLAIN_NO_SUGAR",
     "GREEN_TEA_NO_SUGAR",
     "BLACK_TEA_NO_SUGAR",
@@ -69,7 +69,7 @@ class Rules:
             wake=_minutes(find(r"Wake time: (\d{1,2}:\d{2})")),
             sleep=_minutes(find(r"Sleep time: (\d{1,2}:\d{2})")),
             wake_gap=int(find(r"at least (\d+) minutes after wake") or 30),
-            # An empty cup table can contradict the habit line (case_001), so it does not mean zero.
+            # An empty cup table can contradict the habit description.
             max_cups=min(limit, cups) if cups else limit,
             no_sugar="no sugar in any tea or coffee" in text,
             no_milk="plan no plain milk" in text or "Food preference: vegan" in text,
@@ -111,8 +111,8 @@ UNTIMED = "no time or part of the day said"
 def cup_table(case: dict[str, Any], rules: Rules) -> dict[str, tuple[str, str]]:
     """{label: (drink, when now)} for every cup the model must decide on.
 
-    When upstream cannot build the table (case_001: "20-21 cups through the day") it leaves it empty under a
-    habit line that describes cups. Then the cups are numbered up to the limit, with no time.
+    When the cup table is empty but the habit description mentions cups,
+    number the cups up to the limit with no recorded time.
     """
     if case["patient_cups"]:
         rows = {label: (drink, when) for label, drink, when in _ROW.findall(case["user_prompt"])}

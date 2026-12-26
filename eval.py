@@ -1,12 +1,11 @@
 """Evaluation script for beverage_planner.
 
 Usage:
-    python eval.py                              # all 100 cases, judge on
-    python eval.py --limit 10                   # quick smoke test on the first 10 cases
-    python eval.py --sample 40                  # all production failures + evenly spaced regression cases
-    python eval.py --no-judge --out eval_logs/v1.json
-    python eval.py --rejudge eval_logs/v1.json  # judge saved outputs, no planner calls
-    python eval.py --v0 --sample 40             # the original planner, kept in baseline_v0/
+    python eval.py                              # all synthetic cases, judge on
+    python eval.py --limit 10                   # first 10 cases
+    python eval.py --sample 5                   # five evenly spaced cases
+    python eval.py --no-judge --out results.json
+    python eval.py --rejudge results.json       # grade saved outputs
 
 Every run compares the downstream handoff with the golden in plain Python (free). The LLM judge
 only sees the cases that differ from the golden, because an identical handoff is a pass.
@@ -17,7 +16,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -28,8 +26,6 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-if "--v0" in sys.argv:
-    sys.path.insert(0, str(Path(__file__).parent / "baseline_v0"))
 
 import runner  # noqa: E402  (reads MODEL from the environment on import)
 
@@ -77,11 +73,9 @@ def pick_cases(cases: list[dict[str, Any]], limit: int, sample: int, ids: str) -
     if ids:
         wanted = {f"case_{int(i):03d}" for i in ids.split(",")}
         return [c for c in cases if isinstance(case_id := c.get("case_id"), str) and case_id in wanted]
-    if sample:
-        failing = [c for c in cases if c["split"] == "failing_in_prod"]
-        regression = [c for c in cases if c["split"] != "failing_in_prod"]
-        n = max(0, sample - len(failing))
-        return failing + [regression[i * len(regression) // n] for i in range(n)]
+    if sample > 0:
+        count = min(sample, len(cases))
+        return [cases[index * len(cases) // count] for index in range(count)]
     return cases[:limit] if limit else cases
 
 
@@ -119,22 +113,23 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "planner_cost_usd": round(sum(r["cost_usd"] for r in rows), 5),
         "judge_cost_usd": round(sum(r.get("judge_cost_usd", 0) for r in rows), 5),
         "quality_all": quality(rows),
-        "quality_failing_in_prod": quality([r for r in rows if r["split"] == "failing_in_prod"]),
-        "quality_regression": quality([r for r in rows if r["split"] != "failing_in_prod"]),
+        "quality_by_split": {
+            split: quality([r for r in rows if r["split"] == split])
+            for split in sorted({r["split"] for r in rows})
+        },
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate beverage_planner on production cases.")
+    parser = argparse.ArgumentParser(description="Evaluate the beverage planner on synthetic cases.")
     parser.add_argument("--limit", type=int, default=0, help="Run only the first N cases (0 = all).")
-    parser.add_argument("--sample", type=int, default=0, help="All production failures + spread regression cases.")
+    parser.add_argument("--sample", type=int, default=0, help="Run an evenly spaced sample of the cases.")
     parser.add_argument("--ids", type=str, default="", help="Comma-separated case numbers, e.g. 1,23,47.")
     parser.add_argument("--concurrency", type=int, default=10, help="Parallel worker threads.")
     parser.add_argument("--model", type=str, default=None, help="Override candidate model.")
     parser.add_argument("--judge-model", type=str, default=DEFAULT_JUDGE_MODEL, help="Override judge model.")
     parser.add_argument("--no-judge", action="store_true", help="Skip LLM judge.")
     parser.add_argument("--rejudge", type=str, default="", help="Judge a saved log instead of running the planner.")
-    parser.add_argument("--v0", action="store_true", help="Run the original planner from baseline_v0/.")
     parser.add_argument("--max-cost", type=float, default=0.10, help="Start no new case after this many USD.")
     parser.add_argument("--out", type=str, default="", help="Write per-case results and the summary as JSON.")
     args = parser.parse_args()
@@ -153,15 +148,7 @@ def main() -> None:
         nonlocal spent
         if spent >= args.max_cost:
             return None
-        case_id = case.get("case_id")
-        if args.v0 and (not isinstance(case_id, str) or case_id not in by_id):
-            # Keep the historical runner unchanged.
-            res = runner.RunResult(
-                case_id="<missing>", status="failed", attempts=0,
-                error="Invalid case: case_id must be a non-empty string.",
-            )
-        else:
-            res = runner.run_case(client, case, model=args.model)
+        res = runner.run_case(client, case, model=args.model)
         with lock:
             spent += res.cost_usd
         return {"split": case["split"], **res.__dict__}

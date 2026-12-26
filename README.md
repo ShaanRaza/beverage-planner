@@ -1,73 +1,57 @@
-# Beverage Planner Reliability & Latency
+# Beverage Planner
 
-## Background (Production Incident)
+Beverage Planner turns a drink routine and a fixed meal schedule into a list of beverages to attach to meals. It supports tea, coffee, and plain milk. An LLM interprets choices like “skip my evening tea,” and Python places the drinks that remain.
 
-Our diet-plan pipeline includes a **`beverage_planner`** LLM step that decides which tea, coffee, and plain milk to keep for a patient and attaches each beverage to an existing meal slot.
+## How it works
 
-Over the last 24 hours in production, `beverage_planner` has been our **#1 validation-failure and retry offender**:
-- **~10% of runs** hit validation refusals and require retries.
-- **~5% of runs** exhaust all 3 attempts (`BeverageStatus.FAILED`), which **silently drops all tea, coffee, and milk** from the patient's diet chart.
-- Latency is also higher than we'd like on the critical path of chart generation.
+```mermaid
+flowchart LR
+    Input["Drink routine and existing meal slots"] --> Runner["Python runner"]
+    Runner --> Model["OpenRouter LLM<br/>One decision per cup"]
+    Model --> Check["Validate drink choices"]
+    Check --> Placement["Python applies placement rules"]
+    Placement --> Output["Drink codes and meal IDs"]
+```
 
-## Your Goal
+Each cup gets a required field, so the model can explicitly keep, change, or drop it. Python uses the available meal IDs and enforces placement constraints such as one drink per meal, cup limits, and spacing. If no valid model reply arrives within the request budget, the runner returns a flagged fallback.
 
-1. **Eliminate the validation failures & retries** (bring attempt-1 pass rate as close to 100% as possible, with ~0% exhausted runs).
-2. **Reduce end-to-end latency** (keep p95 well under our 8s timeout; bonus points if you can get p95 runtime under 3 seconds).
-3. **Do not regress output quality** — verify your changes against the provided 100-case dataset (`data/cases.json`: 21 production failure cases + 79 regression cases).
+## Run locally
 
-> You are **encouraged** to use AI coding agents if helpful — we evaluate your engineering judgment and decisions, not typing speed.
-
----
-
-## Setup
+Use Python 3.12 or later.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-# Add your OPENROUTER_API_KEY in .env
+python -m pip install -r requirements.txt
+python test_beverage.py
 ```
 
-Run a quick 10-case smoke test:
+The tests run offline against synthetic cases and fake model responses. They cover placement, timing, retries, fallback, and missing case IDs. [GitHub Actions](.github/workflows/ci.yml) runs the same tests on pushes and pull requests.
+
+To try the planner with a live model, copy `.env.example` to `.env` and set `OPENROUTER_API_KEY`. Live runs send the selected synthetic case prompts to OpenRouter and can incur API charges.
+
 ```bash
-python eval.py --limit 10
+python eval.py --limit 1 --no-judge --out results.json
 ```
 
-Run the full 100-case benchmark:
-```bash
-python eval.py
+Remove `--limit 1` to run all 16 examples. Omit `--no-judge` to let a second model assess placements that differ from the expected answer. The evaluator reports first-attempt passes, retries, fallbacks, latency, and exact matches. Judge latency is outside the planner timing.
+
+For the first example, the expected handoff is:
+
+```json
+[
+  {"code": "TEA_MILK_SUGAR", "attach_to": "meal_2"}
+]
 ```
 
-### Files Provided
-- `prompts/beverage_planner.md` — current production system prompt
-- `beverage_validator.py` — current production 5-key JSON schema and contract validator
-- `runner.py` — current production 3-attempt retry runner (`deepseek/deepseek-v4.1-flash-1017`, `temperature=0.2`)
-- `eval.py` — starter evaluation script
-- `data/cases.json` — 100 anonymized production cases (`21` `failing_in_prod` + `79` `regression`), each with `user_prompt`, `host_meals`, `patient_cups`, and `golden_output` (expected output only)
+## Project layout
 
----
+| Path | Role |
+| --- | --- |
+| [`runner.py`](runner.py) | Calls the model, validates the response, and handles retries and fallback. |
+| [`beverage_validator.py`](beverage_validator.py) | Builds reply constraints and assigns drinks to meals. |
+| [`prompts/beverage_planner.md`](prompts/beverage_planner.md) | Planner instructions. |
+| [`data/cases.json`](data/cases.json) | Synthetic routines, schedules, and expected placements. |
+| [`eval.py`](eval.py) | Runs the benchmark and writes optional per-case JSON results. |
 
-## Required Deliverables
-
-Please submit your solution **only via a private GitHub repository** and add **`@divyanshjain-git`** as a collaborator — please do **not** upload this assignment or dataset to a public repository.
-
-Expected repository structure:
-
-```text
-.
-├── prompts/
-│   └── beverage_planner.md      # Your updated prompt
-├── beverage_validator.py        # Updated if you changed schema/validation
-├── runner.py                    # Updated if you changed model/retry/config
-├── eval.py                      # Updated if you improved evaluation
-├── ITERATIONS.md                # Chronological v0 -> final log (hypothesis, changes, metrics, regressions)
-├── report.md                    # Concise final summary of findings, numbers, and recommendations
-├── eval_logs/                   # Saved eval outputs for each iteration (e.g., v0.json, v1.json, ...)
-├── agent_log.md                 # Append-only per-turn prompt log if an AI coding agent was used (see AGENTS.md)
-└── transcripts/                 # All exported AI coding agent session transcripts (required if an agent was used)
-```
-
-> **AI Agent Transcripts:** If you used an AI coding agent (Claude Code, Codex, Antigravity, Cursor, etc.), **all exported session transcripts are expected** in `transcripts/` (e.g., `/export` or `~/.claude/projects/.../*.jsonl` for Claude Code, `~/.codex/sessions/.../*.jsonl` for Codex, `transcript.jsonl` for Antigravity, or Export Chat in Cursor), alongside `agent_log.md`.
-
-We will spend 25 minutes in the follow-up review walking through your traces and running your final solution live on a few unseen edge cases.
+[Architecture and failure handling](docs/architecture.md)
