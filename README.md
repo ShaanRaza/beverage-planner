@@ -68,6 +68,18 @@ For the first example, the expected handoff is:
 ]
 ```
 
+## Study notes
+
+Use synthetic `case_014` to follow a cup from the input through the final score.
+
+| Note | What you'll learn |
+| --- | --- |
+| [Beverage planner](docs/planner.md) | System prompt, drink codes, cup decisions, plain milk, and a complete JSON example. |
+| [Runner and retries](docs/runner.md) | Model requests, the earlier backoff schedule, current time limits, and fallback. |
+| [Validation and placement](docs/validation.md) | JSON parsing, fixed and per-cup checks, meal placement, and the downstream handoff. |
+| [Evaluator and quality judge](docs/evaluator.md) | Reference outputs, grade versus validation, latency percentiles, and benchmark commands. |
+| [Failure modes](docs/failure-modes.md) | What can fail at each stage and which errors can stop a whole batch. |
+
 ## What each file does
 
 | File | Job |

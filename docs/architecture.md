@@ -36,3 +36,5 @@ flowchart LR
 ```
 
 The reference placements support repeatable checks on a small set of synthetic inputs. An exact match compares the placed drink codes and meal IDs. The optional judge reviews differences separately, and per-case JSON output records its verdict to help with debugging.
+
+[Study notes by component](../README.md#study-notes)
