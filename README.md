@@ -1,4 +1,4 @@
-# AI Engineer Take-Home Assignment — Beverage Planner Reliability & Latency
+# Beverage Planner Reliability & Latency
 
 ## Background (Production Incident)
 
